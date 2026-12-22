@@ -2160,6 +2160,7 @@ function drawTerrain(){
   const delta=(a,b,size)=>a-b-Math.round((a-b)/size)*size;
   let msg='';
   if(document.getElementById('waterfallView').checked)for(const f of waterfalls){
+   if(!validWaterfall(f))continue;
    const p=riverPoint(f.i),q=riverPoint(f.d),fx=p[0]+delta(q[0],p[0],w)/2,fy=p[1]+delta(q[1],p[1],h)/2;
    if(Math.hypot(delta(x,fx,w),delta(y,fy,h))<4){msg=(f===specialFall?'Hoher Wasserfall':'Wasserfall')+'\nFallhöhe (geschätzt): '+fmt(f.drop*1000)+' m';break;}
   }

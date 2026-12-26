@@ -1,0 +1,14 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const {HP,WB}=vm.runInNewContext(fs.readFileSync('wegblocker.js','utf8').split('let wbState205=')[0]+'\n'+fs.readFileSync('habitat-planner.js','utf8')+'\n({HP:HP205,WB:WB205})');
+const regions=[{id:1,monsterRange:'1',startStone:{}},{id:2,monsterRange:'6–10'},{id:3,monsterRange:'51–55'},{id:4,monsterRange:'86–90'}];
+const species=[{name:'Startkraut',tier:1},{name:'Sumpffisch',tier:6},{name:'Hochkraut',tier:10},{name:'Fehlend',tier:4}];
+const profiles=new Map([[1,[0]],[2,[1]],[3,[2]],[4,[0]]]);const original=regions.map(r=>r.monsterRange).sort();
+const result=HP.planBands(regions,profiles,species);
+assert.equal(result.before,1);assert.equal(result.after,3);assert.deepEqual(Array.from(result.missing),['Fehlend']);assert.equal(regions[0].monsterRange,'1');assert.deepEqual(regions.map(r=>r.monsterRange).sort(),original);
+const w=13,h=13,N=w*h,land=new Uint8Array(N).fill(1),height=new Float32Array(N).fill(.05),ice=new Float32Array(N),site={i:6*w+6,activity:'Erloschen',inner:[],cells:[]};for(let y=3;y<=9;y++)for(let x=3;x<=9;x++)site.cells.push(y*w+x);const lake=HP.thermalLake(w,h,land,height,ice,[site],[]);
+assert.equal(lake.cells.length,5);assert.ok(lake.thermal);assert.equal(site.activity,'Ruhend');assert.ok(lake.cells.every(i=>site.cells.includes(i)&&height[i]<lake.level));const rim=new Set(lake.cells.flatMap(i=>[0,1,2,3].map(k=>WB.neighbor({w,h},i,k))).filter(i=>!lake.cells.includes(i)));assert.ok([...rim].every(i=>height[i]>lake.level));assert.equal(HP.thermalLake(w,h,new Uint8Array(N),height,ice,[site],[]),null);
+console.log('PASS habitat planner: coverage increased, exact ranges preserved, start immutable, absent habitat stays missing, connected volcanic basin with real rim and lower bed.');
+const b=new Uint8Array(N).fill(6),hh=new Float32Array(N).fill(.11),r=new Uint8Array(N),l=new Uint8Array(N),down=new Int32Array(N).fill(-1),flow=new Float32Array(N);
+const path=[6*w+4,6*w+5,6*w+6,6*w+7];for(let i=0;i<path.length;i++){b[path[i]]=11;hh[path[i]]=.1-i*.003;down[path[i]]=path[i+1]??6*w+8;flow[path[i]]=8+i;}l[6*w+8]=1;b[6*w+8]=1;
+const creek=HP.mountainStream(w,h,b,hh,r,l,down,flow);assert.ok(creek.length>=1);for(let i=1;i<creek.length;i++)assert.equal(down[creek[i-1]],creek[i]);assert.ok(creek.every(i=>b[i]>=2&&!r[i]&&!l[i]));
+console.log('PASS actual downstream stream segments and bank connectivity.');

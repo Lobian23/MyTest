@@ -1,0 +1,13 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const {RA,WB,CF}=vm.runInNewContext(fs.readFileSync('wegblocker.js','utf8').split('let wbState205=')[0]+'\n'+fs.readFileSync('resource-access.js','utf8')+'\n'+fs.readFileSync('crop-first.js','utf8')+'\n({RA:RA205,WB:WB205,CF:CF205})');
+const w=10,h=10,N=w*h,land=new Uint8Array(N).fill(6),zero=new Uint8Array(N),heights=new Float32Array(N);
+const regions=[{id:1,x:0,y:0,w:50,h:100,monsterRange:'1',startStone:{x:5,y:5,size:10}},{id:2,x:50,y:0,w:50,h:100,monsterRange:'11–20'}];
+const g=RA.makeGrid(land,w,h,100,100,regions,zero,zero,heights);g.access=RA.access(g);
+const cell=(i)=>({i,px:(i%w+.5)*10,py:(Math.floor(i/w)+.5)*10});
+const ca={name:'Weizen',skill:'Landwirtschaft',kind:'Saat',tier:1},cb={...ca,name:'Karotte'},crops=[ca,cb],cells=new Map([[1,[cell(0),cell(11)]],[2,[cell(15),cell(16)]]]);
+const stock=[{stockCell:15}],r=CF.plan(g,crops,cells,[],stock,()=>.5);
+assert.equal(r.groups.length,2);assert.equal(new Set(r.groups.map(x=>x.stockCell)).size,2);assert.ok(r.groups.every(x=>x.count===1&&x.cropFirst&&!x.dungeon&&x.stockCell!==0&&x.stockCell!==15));assert.equal(JSON.stringify(r),JSON.stringify(CF.plan(g,crops,cells,[],stock,()=>.5)));
+const unlocked=new Set();assert.equal(CF.unlock(unlocked,r.groups[0],r.groups[0].stockCell,false),false);assert.equal(CF.unlock(unlocked,r.groups[0],999,true),false);assert.equal(unlocked.size,0);assert.ok(CF.unlock(unlocked,r.groups[0],r.groups[0].stockCell,true));assert.equal(unlocked.size,1);assert.ok(!unlocked.has(r.groups[1].name));
+const occupied=[{region:1,x:10,y:10,w:10,h:10},{region:2,x:60,y:10,w:10,h:10}],fail=CF.plan(g,crops,cells,occupied,stock,()=>.5);assert.equal(fail.missing.length,2);assert.equal(fail.groups.length,0);
+assert.equal(CF.fits(g,{...ca,name:'Frostbeere'},cell(11)),false);assert.equal(CF.fits(g,{...ca,name:'Reis'},cell(11)),false);
+console.log('PASS: targeted one-per-species, occupied/persistent natural access checks, no seed purchase prerequisite, personal harvest locks/unlocks only its own species, deterministic, missing sites rejected.');

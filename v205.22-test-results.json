@@ -1,0 +1,1447 @@
+{
+  "version": "v205.22",
+  "status": "Node DOM-/Canvas-Testdouble und getrennte Zugangs-/Ortsprüfung; Unity nicht geprüft",
+  "runs": [
+    {
+      "seed": 230911,
+      "regions": 200,
+      "unique": 171,
+      "wildSpecies": 143,
+      "wildGroups": 2000,
+      "cropFirst": 28,
+      "cropUnlocked": [
+        "Zwiebel",
+        "Karotte",
+        "Weizen",
+        "Kartoffel",
+        "Tomate",
+        "Erdbeere",
+        "Gerste",
+        "Mais",
+        "Kürbis",
+        "Flachs",
+        "Baumwolle",
+        "Nebelgurke",
+        "Reis",
+        "Manakohl",
+        "Zuckerrohr",
+        "Sonnenweizen",
+        "Blitzrübe",
+        "Frostbeere",
+        "Glutpaprika",
+        "Weinrebe",
+        "Mondmelone",
+        "Traumtraube",
+        "Schattenbohne",
+        "Eisenkürbis",
+        "Kristallreis",
+        "Seelenpfeffer",
+        "Lebensapfel",
+        "Sternenflachs"
+      ],
+      "initialUnlock": [],
+      "total": 2028,
+      "opened": 12,
+      "missing": [],
+      "cropMissing": [],
+      "routeStatus": "2028/2028 Vorkommen gesammelt · 544.23 km · 0 nicht verifiziert/erreichbar · 0 fehlende Arten · 12/12 Wegblocker geöffnet.  | Dungeon: kein exklusiver Fundort · 28/28 Nutzpflanzen freigeschaltet (Simulation) · Rastertest: Boot/Tauchen als Hin- und Rückweg zum Ufer, Boot vor Ort angenommen; keine 3D-Navigation.",
+      "temples": [
+        "Handwerkstempel",
+        "Entdeckertempel",
+        "Ressourcentempel",
+        "Gefährtentempel",
+        "Kochtempel",
+        "Monstertempel",
+        "Uraltes Heiligtum"
+      ],
+      "sanctuaryReached": true,
+      "km": 557.6795302083877,
+      "dungeon": null,
+      "cropSites": [
+        {
+          "name": "Weizen",
+          "tier": 1,
+          "region": 111,
+          "habitat": "Wiese",
+          "stockCell": 146118
+        },
+        {
+          "name": "Karotte",
+          "tier": 1,
+          "region": 174,
+          "habitat": "Steppe",
+          "stockCell": 125349
+        },
+        {
+          "name": "Gerste",
+          "tier": 2,
+          "region": 117,
+          "habitat": "Wiese",
+          "stockCell": 154326
+        },
+        {
+          "name": "Kartoffel",
+          "tier": 2,
+          "region": 159,
+          "habitat": "Wiese",
+          "stockCell": 135858
+        },
+        {
+          "name": "Mais",
+          "tier": 3,
+          "region": 157,
+          "habitat": "Wald",
+          "stockCell": 97460
+        },
+        {
+          "name": "Flachs",
+          "tier": 3,
+          "region": 141,
+          "habitat": "Wald",
+          "stockCell": 99028
+        },
+        {
+          "name": "Baumwolle",
+          "tier": 4,
+          "region": 57,
+          "habitat": "Wiese",
+          "stockCell": 105105
+        },
+        {
+          "name": "Reis",
+          "tier": 5,
+          "region": 58,
+          "habitat": "Wiese",
+          "stockCell": 113187
+        },
+        {
+          "name": "Manakohl",
+          "tier": 5,
+          "region": 183,
+          "habitat": "Wald",
+          "stockCell": 63627
+        },
+        {
+          "name": "Zuckerrohr",
+          "tier": 6,
+          "region": 91,
+          "habitat": "Wiese",
+          "stockCell": 136185
+        },
+        {
+          "name": "Sonnenweizen",
+          "tier": 6,
+          "region": 69,
+          "habitat": "Steppe",
+          "stockCell": 82899
+        },
+        {
+          "name": "Weinrebe",
+          "tier": 7,
+          "region": 56,
+          "habitat": "Wiese",
+          "stockCell": 97402
+        },
+        {
+          "name": "Frostbeere",
+          "tier": 7,
+          "region": 105,
+          "habitat": "Tundra",
+          "stockCell": 174585
+        },
+        {
+          "name": "Glutpaprika",
+          "tier": 7,
+          "region": 121,
+          "habitat": "Steppe",
+          "stockCell": 151515
+        },
+        {
+          "name": "Schattenbohne",
+          "tier": 8,
+          "region": 23,
+          "habitat": "Tropenwald",
+          "stockCell": 50653
+        },
+        {
+          "name": "Mondmelone",
+          "tier": 8,
+          "region": 47,
+          "habitat": "Wiese",
+          "stockCell": 12922
+        },
+        {
+          "name": "Kristallreis",
+          "tier": 9,
+          "region": 83,
+          "habitat": "Wiese",
+          "stockCell": 79109
+        },
+        {
+          "name": "Eisenkürbis",
+          "tier": 9,
+          "region": 40,
+          "habitat": "Wiese",
+          "stockCell": 18655
+        },
+        {
+          "name": "Lebensapfel",
+          "tier": 10,
+          "region": 49,
+          "habitat": "Tropenwald",
+          "stockCell": 42697
+        },
+        {
+          "name": "Sternenflachs",
+          "tier": 10,
+          "region": 44,
+          "habitat": "Wald",
+          "stockCell": 31086
+        },
+        {
+          "name": "Tomate",
+          "tier": 2,
+          "region": 160,
+          "habitat": "Wiese",
+          "stockCell": 152167
+        },
+        {
+          "name": "Zwiebel",
+          "tier": 1,
+          "region": 145,
+          "habitat": "Wald",
+          "stockCell": 117753
+        },
+        {
+          "name": "Kürbis",
+          "tier": 3,
+          "region": 167,
+          "habitat": "Steppe",
+          "stockCell": 131578
+        },
+        {
+          "name": "Erdbeere",
+          "tier": 2,
+          "region": 195,
+          "habitat": "Wald",
+          "stockCell": 126419
+        },
+        {
+          "name": "Blitzrübe",
+          "tier": 6,
+          "region": 184,
+          "habitat": "Wald",
+          "stockCell": 53553
+        },
+        {
+          "name": "Nebelgurke",
+          "tier": 5,
+          "region": 90,
+          "habitat": "Wiese",
+          "stockCell": 135225
+        },
+        {
+          "name": "Traumtraube",
+          "tier": 8,
+          "region": 67,
+          "habitat": "Wiese",
+          "stockCell": 70398
+        },
+        {
+          "name": "Seelenpfeffer",
+          "tier": 10,
+          "region": 44,
+          "habitat": "Wiese",
+          "stockCell": 33987
+        }
+      ],
+      "specialPlan": {
+        "status": "ok",
+        "candidates": 154,
+        "shrineCandidates": 149,
+        "startsTried": 1,
+        "nodes": 14,
+        "preferredStart": 146,
+        "chosenStart": 146,
+        "thermalRegions": [
+          53,
+          83
+        ],
+        "thermalStartConflict": false,
+        "validation": {
+          "ok": true,
+          "errors": [],
+          "minDistance": 5,
+          "siteCount": 8
+        }
+      }
+    },
+    {
+      "seed": 239616,
+      "regions": 200,
+      "unique": 171,
+      "wildSpecies": 143,
+      "wildGroups": 2000,
+      "cropFirst": 28,
+      "cropUnlocked": [
+        "Karotte",
+        "Weizen",
+        "Zwiebel",
+        "Kartoffel",
+        "Tomate",
+        "Gerste",
+        "Erdbeere",
+        "Kürbis",
+        "Mais",
+        "Flachs",
+        "Baumwolle",
+        "Nebelgurke",
+        "Reis",
+        "Manakohl",
+        "Blitzrübe",
+        "Zuckerrohr",
+        "Sonnenweizen",
+        "Weinrebe",
+        "Glutpaprika",
+        "Frostbeere",
+        "Mondmelone",
+        "Schattenbohne",
+        "Traumtraube",
+        "Eisenkürbis",
+        "Kristallreis",
+        "Seelenpfeffer",
+        "Lebensapfel",
+        "Sternenflachs"
+      ],
+      "initialUnlock": [],
+      "total": 2028,
+      "opened": 12,
+      "missing": [],
+      "cropMissing": [],
+      "routeStatus": "2028/2028 Vorkommen gesammelt · 482.98 km · 0 nicht verifiziert/erreichbar · 0 fehlende Arten · 12/12 Wegblocker geöffnet.  | Dungeon: logische Kammer erreicht · 28/28 Nutzpflanzen freigeschaltet (Simulation) · Rastertest: Boot/Tauchen als Hin- und Rückweg zum Ufer, Boot vor Ort angenommen; keine 3D-Navigation.",
+      "temples": [
+        "Handwerkstempel",
+        "Entdeckertempel",
+        "Gefährtentempel",
+        "Kochtempel",
+        "Monstertempel",
+        "Ressourcentempel",
+        "Uraltes Heiligtum"
+      ],
+      "sanctuaryReached": true,
+      "km": 496.4280854167047,
+      "dungeon": {
+        "x": 4126.941666666667,
+        "y": 2049.5546875,
+        "w": 10,
+        "h": 10,
+        "id": "RD-001",
+        "name": "Ressourcendungeon",
+        "type": "Ressourcendungeon (Prototyp)",
+        "region": 80,
+        "dungeon": true,
+        "resource": "Versteinertes Holz",
+        "tier": 6,
+        "skill": "Graben",
+        "time": "Ganztägig",
+        "entranceCell": 106043,
+        "graph": {
+          "start": "entrance",
+          "nodes": [
+            {
+              "id": "entrance"
+            },
+            {
+              "id": "stock",
+              "resource": "Versteinertes Holz"
+            }
+          ],
+          "edges": [
+            {
+              "from": "entrance",
+              "to": "stock",
+              "requirements": []
+            }
+          ]
+        },
+        "requiresSeals": 0,
+        "optionalFinale": false
+      },
+      "cropSites": [
+        {
+          "name": "Weizen",
+          "tier": 1,
+          "region": 150,
+          "habitat": "Wiese",
+          "stockCell": 137885
+        },
+        {
+          "name": "Karotte",
+          "tier": 1,
+          "region": 181,
+          "habitat": "Wiese",
+          "stockCell": 97255
+        },
+        {
+          "name": "Gerste",
+          "tier": 2,
+          "region": 172,
+          "habitat": "Wiese",
+          "stockCell": 126313
+        },
+        {
+          "name": "Kartoffel",
+          "tier": 2,
+          "region": 142,
+          "habitat": "Wiese",
+          "stockCell": 103772
+        },
+        {
+          "name": "Mais",
+          "tier": 3,
+          "region": 139,
+          "habitat": "Wiese",
+          "stockCell": 92213
+        },
+        {
+          "name": "Flachs",
+          "tier": 3,
+          "region": 22,
+          "habitat": "Wiese",
+          "stockCell": 62537
+        },
+        {
+          "name": "Baumwolle",
+          "tier": 4,
+          "region": 24,
+          "habitat": "Steppe",
+          "stockCell": 59672
+        },
+        {
+          "name": "Reis",
+          "tier": 5,
+          "region": 102,
+          "habitat": "Wiese",
+          "stockCell": 143415
+        },
+        {
+          "name": "Manakohl",
+          "tier": 5,
+          "region": 160,
+          "habitat": "Wald",
+          "stockCell": 107537
+        },
+        {
+          "name": "Zuckerrohr",
+          "tier": 6,
+          "region": 87,
+          "habitat": "Wiese",
+          "stockCell": 99706
+        },
+        {
+          "name": "Sonnenweizen",
+          "tier": 6,
+          "region": 66,
+          "habitat": "Wiese",
+          "stockCell": 59393
+        },
+        {
+          "name": "Weinrebe",
+          "tier": 7,
+          "region": 31,
+          "habitat": "Wiese",
+          "stockCell": 55523
+        },
+        {
+          "name": "Frostbeere",
+          "tier": 7,
+          "region": 159,
+          "habitat": "Tundra",
+          "stockCell": 170024
+        },
+        {
+          "name": "Glutpaprika",
+          "tier": 7,
+          "region": 164,
+          "habitat": "Wiese",
+          "stockCell": 142107
+        },
+        {
+          "name": "Schattenbohne",
+          "tier": 8,
+          "region": 81,
+          "habitat": "Wald",
+          "stockCell": 124722
+        },
+        {
+          "name": "Mondmelone",
+          "tier": 8,
+          "region": 69,
+          "habitat": "Wiese",
+          "stockCell": 33548
+        },
+        {
+          "name": "Kristallreis",
+          "tier": 9,
+          "region": 140,
+          "habitat": "Sumpf",
+          "stockCell": 81671
+        },
+        {
+          "name": "Eisenkürbis",
+          "tier": 9,
+          "region": 68,
+          "habitat": "Wiese",
+          "stockCell": 25358
+        },
+        {
+          "name": "Lebensapfel",
+          "tier": 10,
+          "region": 56,
+          "habitat": "Wald",
+          "stockCell": 14388
+        },
+        {
+          "name": "Sternenflachs",
+          "tier": 10,
+          "region": 57,
+          "habitat": "Wiese",
+          "stockCell": 29725
+        },
+        {
+          "name": "Tomate",
+          "tier": 2,
+          "region": 174,
+          "habitat": "Steppe",
+          "stockCell": 71211
+        },
+        {
+          "name": "Zwiebel",
+          "tier": 1,
+          "region": 147,
+          "habitat": "Steppe",
+          "stockCell": 106681
+        },
+        {
+          "name": "Kürbis",
+          "tier": 3,
+          "region": 30,
+          "habitat": "Wiese",
+          "stockCell": 59345
+        },
+        {
+          "name": "Erdbeere",
+          "tier": 2,
+          "region": 194,
+          "habitat": "Wiese",
+          "stockCell": 125914
+        },
+        {
+          "name": "Blitzrübe",
+          "tier": 6,
+          "region": 166,
+          "habitat": "Wiese",
+          "stockCell": 163716
+        },
+        {
+          "name": "Nebelgurke",
+          "tier": 5,
+          "region": 102,
+          "habitat": "Wiese",
+          "stockCell": 144381
+        },
+        {
+          "name": "Traumtraube",
+          "tier": 8,
+          "region": 81,
+          "habitat": "Wald",
+          "stockCell": 120384
+        },
+        {
+          "name": "Seelenpfeffer",
+          "tier": 10,
+          "region": 1,
+          "habitat": "Wiese",
+          "stockCell": 11057
+        }
+      ],
+      "specialPlan": {
+        "status": "ok",
+        "candidates": 153,
+        "shrineCandidates": 144,
+        "startsTried": 2,
+        "nodes": 445,
+        "preferredStart": 192,
+        "chosenStart": 193,
+        "thermalRegions": [
+          20,
+          148
+        ],
+        "thermalStartConflict": false,
+        "validation": {
+          "ok": true,
+          "errors": [],
+          "minDistance": 5,
+          "siteCount": 8
+        }
+      }
+    },
+    {
+      "seed": 239620,
+      "regions": 250,
+      "unique": 171,
+      "wildSpecies": 143,
+      "wildGroups": 2500,
+      "cropFirst": 28,
+      "cropUnlocked": [
+        "Karotte",
+        "Weizen",
+        "Zwiebel",
+        "Tomate",
+        "Erdbeere",
+        "Gerste",
+        "Kartoffel",
+        "Mais",
+        "Kürbis",
+        "Flachs",
+        "Baumwolle",
+        "Reis",
+        "Manakohl",
+        "Nebelgurke",
+        "Blitzrübe",
+        "Zuckerrohr",
+        "Sonnenweizen",
+        "Frostbeere",
+        "Glutpaprika",
+        "Weinrebe",
+        "Schattenbohne",
+        "Mondmelone",
+        "Traumtraube",
+        "Kristallreis",
+        "Eisenkürbis",
+        "Sternenflachs",
+        "Seelenpfeffer",
+        "Lebensapfel"
+      ],
+      "initialUnlock": [],
+      "total": 2528,
+      "opened": 15,
+      "missing": [],
+      "cropMissing": [],
+      "routeStatus": "2528/2528 Vorkommen gesammelt · 594.46 km · 0 nicht verifiziert/erreichbar · 0 fehlende Arten · 15/15 Wegblocker geöffnet.  | Dungeon: logische Kammer erreicht · 28/28 Nutzpflanzen freigeschaltet (Simulation) · Rastertest: Boot/Tauchen als Hin- und Rückweg zum Ufer, Boot vor Ort angenommen; keine 3D-Navigation.",
+      "temples": [
+        "Kochtempel",
+        "Monstertempel",
+        "Ressourcentempel",
+        "Gefährtentempel",
+        "Entdeckertempel",
+        "Handwerkstempel",
+        "Uraltes Heiligtum"
+      ],
+      "sanctuaryReached": true,
+      "km": 615.937499999999,
+      "dungeon": {
+        "x": 3489.7916666666665,
+        "y": 1229.375,
+        "w": 10,
+        "h": 10,
+        "id": "RD-001",
+        "name": "Ressourcendungeon",
+        "type": "Ressourcendungeon (Prototyp)",
+        "region": 89,
+        "dungeon": true,
+        "resource": "Versteinerte Drachenschuppen",
+        "tier": 9,
+        "skill": "Graben",
+        "time": "Ganztägig",
+        "entranceCell": 56975,
+        "graph": {
+          "start": "entrance",
+          "nodes": [
+            {
+              "id": "entrance"
+            },
+            {
+              "id": "stock",
+              "resource": "Versteinerte Drachenschuppen"
+            }
+          ],
+          "edges": [
+            {
+              "from": "entrance",
+              "to": "stock",
+              "requirements": []
+            }
+          ]
+        },
+        "requiresSeals": 0,
+        "optionalFinale": false
+      },
+      "cropSites": [
+        {
+          "name": "Weizen",
+          "tier": 1,
+          "region": 199,
+          "habitat": "Wiese",
+          "stockCell": 164264
+        },
+        {
+          "name": "Karotte",
+          "tier": 1,
+          "region": 221,
+          "habitat": "Wiese",
+          "stockCell": 139772
+        },
+        {
+          "name": "Gerste",
+          "tier": 2,
+          "region": 195,
+          "habitat": "Wiese",
+          "stockCell": 147478
+        },
+        {
+          "name": "Kartoffel",
+          "tier": 2,
+          "region": 219,
+          "habitat": "Wiese",
+          "stockCell": 135908
+        },
+        {
+          "name": "Mais",
+          "tier": 3,
+          "region": 147,
+          "habitat": "Wiese",
+          "stockCell": 164793
+        },
+        {
+          "name": "Flachs",
+          "tier": 3,
+          "region": 188,
+          "habitat": "Wiese",
+          "stockCell": 141235
+        },
+        {
+          "name": "Baumwolle",
+          "tier": 4,
+          "region": 196,
+          "habitat": "Wiese",
+          "stockCell": 159015
+        },
+        {
+          "name": "Reis",
+          "tier": 5,
+          "region": 208,
+          "habitat": "Wiese",
+          "stockCell": 107092
+        },
+        {
+          "name": "Manakohl",
+          "tier": 5,
+          "region": 49,
+          "habitat": "Wald",
+          "stockCell": 53913
+        },
+        {
+          "name": "Zuckerrohr",
+          "tier": 6,
+          "region": 153,
+          "habitat": "Sumpf",
+          "stockCell": 149514
+        },
+        {
+          "name": "Sonnenweizen",
+          "tier": 6,
+          "region": 146,
+          "habitat": "Wiese",
+          "stockCell": 160968
+        },
+        {
+          "name": "Weinrebe",
+          "tier": 7,
+          "region": 222,
+          "habitat": "Wiese",
+          "stockCell": 70711
+        },
+        {
+          "name": "Frostbeere",
+          "tier": 7,
+          "region": 133,
+          "habitat": "Tundra",
+          "stockCell": 169275
+        },
+        {
+          "name": "Glutpaprika",
+          "tier": 7,
+          "region": 224,
+          "habitat": "Steppe",
+          "stockCell": 62129
+        },
+        {
+          "name": "Schattenbohne",
+          "tier": 8,
+          "region": 160,
+          "habitat": "Wald",
+          "stockCell": 142904
+        },
+        {
+          "name": "Mondmelone",
+          "tier": 8,
+          "region": 145,
+          "habitat": "Wald",
+          "stockCell": 146554
+        },
+        {
+          "name": "Kristallreis",
+          "tier": 9,
+          "region": 111,
+          "habitat": "Sumpf",
+          "stockCell": 135607
+        },
+        {
+          "name": "Eisenkürbis",
+          "tier": 9,
+          "region": 52,
+          "habitat": "Wiese",
+          "stockCell": 44886
+        },
+        {
+          "name": "Lebensapfel",
+          "tier": 10,
+          "region": 114,
+          "habitat": "Wald",
+          "stockCell": 131353
+        },
+        {
+          "name": "Sternenflachs",
+          "tier": 10,
+          "region": 225,
+          "habitat": "Steppe",
+          "stockCell": 66932
+        },
+        {
+          "name": "Tomate",
+          "tier": 2,
+          "region": 17,
+          "habitat": "Wald",
+          "stockCell": 16474
+        },
+        {
+          "name": "Zwiebel",
+          "tier": 1,
+          "region": 192,
+          "habitat": "Wiese",
+          "stockCell": 152695
+        },
+        {
+          "name": "Kürbis",
+          "tier": 3,
+          "region": 194,
+          "habitat": "Wiese",
+          "stockCell": 150818
+        },
+        {
+          "name": "Erdbeere",
+          "tier": 2,
+          "region": 195,
+          "habitat": "Wiese",
+          "stockCell": 147952
+        },
+        {
+          "name": "Blitzrübe",
+          "tier": 6,
+          "region": 35,
+          "habitat": "Wald",
+          "stockCell": 30894
+        },
+        {
+          "name": "Nebelgurke",
+          "tier": 5,
+          "region": 18,
+          "habitat": "Wald",
+          "stockCell": 18902
+        },
+        {
+          "name": "Traumtraube",
+          "tier": 8,
+          "region": 112,
+          "habitat": "Tropenwald",
+          "stockCell": 123632
+        },
+        {
+          "name": "Seelenpfeffer",
+          "tier": 10,
+          "region": 225,
+          "habitat": "Wiese",
+          "stockCell": 71223
+        }
+      ],
+      "specialPlan": {
+        "status": "ok",
+        "candidates": 189,
+        "shrineCandidates": 183,
+        "startsTried": 1,
+        "nodes": 6,
+        "preferredStart": 216,
+        "chosenStart": 216,
+        "thermalRegions": [
+          146
+        ],
+        "thermalStartConflict": false,
+        "validation": {
+          "ok": true,
+          "errors": [],
+          "minDistance": 5,
+          "siteCount": 8
+        }
+      }
+    },
+    {
+      "seed": 230912,
+      "regions": 200,
+      "unique": 171,
+      "wildSpecies": 143,
+      "wildGroups": 2000,
+      "cropFirst": 28,
+      "cropUnlocked": [
+        "Karotte",
+        "Weizen",
+        "Zwiebel",
+        "Gerste",
+        "Kartoffel",
+        "Tomate",
+        "Erdbeere",
+        "Mais",
+        "Kürbis",
+        "Flachs",
+        "Baumwolle",
+        "Reis",
+        "Nebelgurke",
+        "Manakohl",
+        "Blitzrübe",
+        "Zuckerrohr",
+        "Sonnenweizen",
+        "Weinrebe",
+        "Frostbeere",
+        "Glutpaprika",
+        "Traumtraube",
+        "Mondmelone",
+        "Schattenbohne",
+        "Eisenkürbis",
+        "Kristallreis",
+        "Lebensapfel",
+        "Seelenpfeffer",
+        "Sternenflachs"
+      ],
+      "initialUnlock": [],
+      "total": 2028,
+      "opened": 12,
+      "missing": [],
+      "cropMissing": [],
+      "routeStatus": "2028/2028 Vorkommen gesammelt · 549.98 km · 0 nicht verifiziert/erreichbar · 0 fehlende Arten · 12/12 Wegblocker geöffnet.  | Dungeon: kein exklusiver Fundort · 28/28 Nutzpflanzen freigeschaltet (Simulation) · Rastertest: Boot/Tauchen als Hin- und Rückweg zum Ufer, Boot vor Ort angenommen; keine 3D-Navigation.",
+      "temples": [
+        "Gefährtentempel",
+        "Monstertempel",
+        "Entdeckertempel",
+        "Ressourcentempel",
+        "Kochtempel",
+        "Handwerkstempel",
+        "Uraltes Heiligtum"
+      ],
+      "sanctuaryReached": true,
+      "km": 562.2064270834013,
+      "dungeon": null,
+      "cropSites": [
+        {
+          "name": "Weizen",
+          "tier": 1,
+          "region": 45,
+          "habitat": "Wald",
+          "stockCell": 15679
+        },
+        {
+          "name": "Karotte",
+          "tier": 1,
+          "region": 15,
+          "habitat": "Wiese",
+          "stockCell": 38642
+        },
+        {
+          "name": "Gerste",
+          "tier": 2,
+          "region": 63,
+          "habitat": "Tropenwald",
+          "stockCell": 49427
+        },
+        {
+          "name": "Kartoffel",
+          "tier": 2,
+          "region": 63,
+          "habitat": "Wiese",
+          "stockCell": 44153
+        },
+        {
+          "name": "Mais",
+          "tier": 3,
+          "region": 181,
+          "habitat": "Wiese",
+          "stockCell": 72715
+        },
+        {
+          "name": "Flachs",
+          "tier": 3,
+          "region": 13,
+          "habitat": "Wiese",
+          "stockCell": 17502
+        },
+        {
+          "name": "Baumwolle",
+          "tier": 4,
+          "region": 182,
+          "habitat": "Wiese",
+          "stockCell": 82305
+        },
+        {
+          "name": "Reis",
+          "tier": 5,
+          "region": 29,
+          "habitat": "Wiese",
+          "stockCell": 46765
+        },
+        {
+          "name": "Manakohl",
+          "tier": 5,
+          "region": 138,
+          "habitat": "Wiese",
+          "stockCell": 156808
+        },
+        {
+          "name": "Zuckerrohr",
+          "tier": 6,
+          "region": 197,
+          "habitat": "Sumpf",
+          "stockCell": 116356
+        },
+        {
+          "name": "Sonnenweizen",
+          "tier": 6,
+          "region": 36,
+          "habitat": "Wiese",
+          "stockCell": 28366
+        },
+        {
+          "name": "Weinrebe",
+          "tier": 7,
+          "region": 188,
+          "habitat": "Wiese",
+          "stockCell": 130297
+        },
+        {
+          "name": "Frostbeere",
+          "tier": 7,
+          "region": 135,
+          "habitat": "Tundra",
+          "stockCell": 168250
+        },
+        {
+          "name": "Glutpaprika",
+          "tier": 7,
+          "region": 136,
+          "habitat": "Wiese",
+          "stockCell": 163477
+        },
+        {
+          "name": "Schattenbohne",
+          "tier": 8,
+          "region": 102,
+          "habitat": "Wald",
+          "stockCell": 133143
+        },
+        {
+          "name": "Mondmelone",
+          "tier": 8,
+          "region": 102,
+          "habitat": "Wiese",
+          "stockCell": 142285
+        },
+        {
+          "name": "Kristallreis",
+          "tier": 9,
+          "region": 154,
+          "habitat": "Sumpf",
+          "stockCell": 128292
+        },
+        {
+          "name": "Eisenkürbis",
+          "tier": 9,
+          "region": 154,
+          "habitat": "Wiese",
+          "stockCell": 131143
+        },
+        {
+          "name": "Lebensapfel",
+          "tier": 10,
+          "region": 100,
+          "habitat": "Wald",
+          "stockCell": 145587
+        },
+        {
+          "name": "Sternenflachs",
+          "tier": 10,
+          "region": 101,
+          "habitat": "Wald",
+          "stockCell": 145616
+        },
+        {
+          "name": "Tomate",
+          "tier": 2,
+          "region": 61,
+          "habitat": "Wiese",
+          "stockCell": 37416
+        },
+        {
+          "name": "Zwiebel",
+          "tier": 1,
+          "region": 65,
+          "habitat": "Tropenwald",
+          "stockCell": 59039
+        },
+        {
+          "name": "Kürbis",
+          "tier": 3,
+          "region": 34,
+          "habitat": "Wiese",
+          "stockCell": 47049
+        },
+        {
+          "name": "Erdbeere",
+          "tier": 2,
+          "region": 55,
+          "habitat": "Wald",
+          "stockCell": 25384
+        },
+        {
+          "name": "Blitzrübe",
+          "tier": 6,
+          "region": 198,
+          "habitat": "Wiese",
+          "stockCell": 96689
+        },
+        {
+          "name": "Nebelgurke",
+          "tier": 5,
+          "region": 29,
+          "habitat": "Wiese",
+          "stockCell": 46284
+        },
+        {
+          "name": "Traumtraube",
+          "tier": 8,
+          "region": 25,
+          "habitat": "Steppe",
+          "stockCell": 58216
+        },
+        {
+          "name": "Seelenpfeffer",
+          "tier": 10,
+          "region": 159,
+          "habitat": "Wiese",
+          "stockCell": 152775
+        }
+      ],
+      "specialPlan": {
+        "status": "ok",
+        "candidates": 129,
+        "shrineCandidates": 124,
+        "startsTried": 112,
+        "nodes": 13077,
+        "preferredStart": 161,
+        "chosenStart": 82,
+        "thermalRegions": [
+          50
+        ],
+        "thermalStartConflict": false,
+        "validation": {
+          "ok": true,
+          "errors": [],
+          "minDistance": 5,
+          "siteCount": 8
+        }
+      }
+    },
+    {
+      "seed": 230913,
+      "regions": 300,
+      "unique": 171,
+      "wildSpecies": 143,
+      "wildGroups": 3000,
+      "cropFirst": 28,
+      "cropUnlocked": [
+        "Zwiebel",
+        "Karotte",
+        "Weizen",
+        "Erdbeere",
+        "Kartoffel",
+        "Gerste",
+        "Tomate",
+        "Mais",
+        "Flachs",
+        "Kürbis",
+        "Baumwolle",
+        "Manakohl",
+        "Reis",
+        "Nebelgurke",
+        "Blitzrübe",
+        "Sonnenweizen",
+        "Zuckerrohr",
+        "Frostbeere",
+        "Weinrebe",
+        "Glutpaprika",
+        "Traumtraube",
+        "Mondmelone",
+        "Schattenbohne",
+        "Eisenkürbis",
+        "Kristallreis",
+        "Seelenpfeffer",
+        "Sternenflachs",
+        "Lebensapfel"
+      ],
+      "initialUnlock": [],
+      "total": 3028,
+      "opened": 18,
+      "missing": [],
+      "cropMissing": [],
+      "routeStatus": "3028/3028 Vorkommen gesammelt · 785.18 km · 0 nicht verifiziert/erreichbar · 0 fehlende Arten · 18/18 Wegblocker geöffnet.  | Dungeon: kein exklusiver Fundort · 28/28 Nutzpflanzen freigeschaltet (Simulation) · Rastertest: Boot/Tauchen als Hin- und Rückweg zum Ufer, Boot vor Ort angenommen; keine 3D-Navigation.",
+      "temples": [
+        "Entdeckertempel",
+        "Ressourcentempel",
+        "Gefährtentempel",
+        "Handwerkstempel",
+        "Monstertempel",
+        "Kochtempel",
+        "Uraltes Heiligtum"
+      ],
+      "sanctuaryReached": true,
+      "km": 810.2071124999757,
+      "dungeon": null,
+      "cropSites": [
+        {
+          "name": "Weizen",
+          "tier": 1,
+          "region": 189,
+          "habitat": "Wald",
+          "stockCell": 165564
+        },
+        {
+          "name": "Karotte",
+          "tier": 1,
+          "region": 253,
+          "habitat": "Wiese",
+          "stockCell": 167061
+        },
+        {
+          "name": "Gerste",
+          "tier": 2,
+          "region": 193,
+          "habitat": "Wald",
+          "stockCell": 146559
+        },
+        {
+          "name": "Kartoffel",
+          "tier": 2,
+          "region": 150,
+          "habitat": "Wald",
+          "stockCell": 145605
+        },
+        {
+          "name": "Mais",
+          "tier": 3,
+          "region": 252,
+          "habitat": "Wald",
+          "stockCell": 159842
+        },
+        {
+          "name": "Flachs",
+          "tier": 3,
+          "region": 252,
+          "habitat": "Wiese",
+          "stockCell": 166088
+        },
+        {
+          "name": "Baumwolle",
+          "tier": 4,
+          "region": 260,
+          "habitat": "Wiese",
+          "stockCell": 107119
+        },
+        {
+          "name": "Reis",
+          "tier": 5,
+          "region": 92,
+          "habitat": "Wiese",
+          "stockCell": 24926
+        },
+        {
+          "name": "Manakohl",
+          "tier": 5,
+          "region": 228,
+          "habitat": "Tropenwald",
+          "stockCell": 103294
+        },
+        {
+          "name": "Zuckerrohr",
+          "tier": 6,
+          "region": 280,
+          "habitat": "Tropenwald",
+          "stockCell": 116844
+        },
+        {
+          "name": "Sonnenweizen",
+          "tier": 6,
+          "region": 281,
+          "habitat": "Tropenwald",
+          "stockCell": 112546
+        },
+        {
+          "name": "Weinrebe",
+          "tier": 7,
+          "region": 159,
+          "habitat": "Wiese",
+          "stockCell": 131458
+        },
+        {
+          "name": "Frostbeere",
+          "tier": 7,
+          "region": 190,
+          "habitat": "Tundra",
+          "stockCell": 174181
+        },
+        {
+          "name": "Glutpaprika",
+          "tier": 7,
+          "region": 157,
+          "habitat": "Wiese",
+          "stockCell": 132862
+        },
+        {
+          "name": "Schattenbohne",
+          "tier": 8,
+          "region": 271,
+          "habitat": "Wald",
+          "stockCell": 79475
+        },
+        {
+          "name": "Mondmelone",
+          "tier": 8,
+          "region": 138,
+          "habitat": "Wiese",
+          "stockCell": 82990
+        },
+        {
+          "name": "Kristallreis",
+          "tier": 9,
+          "region": 119,
+          "habitat": "Sumpf",
+          "stockCell": 89142
+        },
+        {
+          "name": "Eisenkürbis",
+          "tier": 9,
+          "region": 88,
+          "habitat": "Wald",
+          "stockCell": 37309
+        },
+        {
+          "name": "Lebensapfel",
+          "tier": 10,
+          "region": 299,
+          "habitat": "Wald",
+          "stockCell": 97686
+        },
+        {
+          "name": "Sternenflachs",
+          "tier": 10,
+          "region": 127,
+          "habitat": "Steppe",
+          "stockCell": 96382
+        },
+        {
+          "name": "Tomate",
+          "tier": 2,
+          "region": 139,
+          "habitat": "Wald",
+          "stockCell": 125426
+        },
+        {
+          "name": "Zwiebel",
+          "tier": 1,
+          "region": 236,
+          "habitat": "Wiese",
+          "stockCell": 165651
+        },
+        {
+          "name": "Kürbis",
+          "tier": 3,
+          "region": 200,
+          "habitat": "Wiese",
+          "stockCell": 148567
+        },
+        {
+          "name": "Erdbeere",
+          "tier": 2,
+          "region": 258,
+          "habitat": "Wiese",
+          "stockCell": 154113
+        },
+        {
+          "name": "Blitzrübe",
+          "tier": 6,
+          "region": 281,
+          "habitat": "Wald",
+          "stockCell": 119269
+        },
+        {
+          "name": "Nebelgurke",
+          "tier": 5,
+          "region": 83,
+          "habitat": "Tropenwald",
+          "stockCell": 30132
+        },
+        {
+          "name": "Traumtraube",
+          "tier": 8,
+          "region": 130,
+          "habitat": "Wiese",
+          "stockCell": 39756
+        },
+        {
+          "name": "Seelenpfeffer",
+          "tier": 10,
+          "region": 126,
+          "habitat": "Steppe",
+          "stockCell": 84361
+        }
+      ],
+      "specialPlan": {
+        "status": "ok",
+        "candidates": 218,
+        "shrineCandidates": 212,
+        "startsTried": 1,
+        "nodes": 6,
+        "preferredStart": 241,
+        "chosenStart": 241,
+        "thermalRegions": [
+          103,
+          154,
+          153
+        ],
+        "thermalStartConflict": false,
+        "validation": {
+          "ok": true,
+          "errors": [],
+          "minDistance": 5,
+          "siteCount": 8
+        }
+      }
+    }
+  ]
+}

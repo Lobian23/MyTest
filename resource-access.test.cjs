@@ -1,0 +1,27 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const {RA,WB}=vm.runInNewContext(fs.readFileSync('wegblocker.js','utf8').split('let wbState205=')[0]+'\n'+fs.readFileSync('resource-access.js','utf8')+'\n({RA:RA205,WB:WB205})');
+const w=12,h=8,N=w*h,biome=new Uint8Array(N),lake=new Uint8Array(N),river=new Uint8Array(N),height=new Float32Array(N);
+const at=(x,y)=>y*w+x;
+for(let y=2;y<=5;y++)for(let x=2;x<=5;x++)biome[at(x,y)]=6;
+biome[at(3,3)]=1;lake[at(3,3)]=1;biome[at(9,4)]=6;river[at(2,4)]=1;
+const regions=[{id:1,x:0,y:0,w:120,h:80,monsterRange:'11–15',startStone:{x:35,y:45}}];
+const g=RA.makeGrid(biome,w,h,120,80,regions,river,lake,height);g.access=RA.access(g);
+const fish={kind:'Fisch',habitat:'offenes Meer'};
+const coast=at(1,3),offshore=at(9,0),island=at(9,4);
+assert.equal(RA.target(g,fish,coast).accessMode,'Uferangeln');
+assert.equal(RA.target(g,fish,offshore).accessMode,'Bootangeln (Raster)');
+assert.equal(RA.target(g,{kind:'Kraut',habitat:'Wiese'},island),null);
+let path=RA.excursion(g,offshore);assert.ok(g.access.land[path[0]]);assert.equal(path.at(-1),offshore);
+for(let k=1;k<path.length;k++){assert.ok(g.water[path[k]]);assert.ok([0,1,2,3].some(j=>WB.neighbor(g,path[k-1],j)===path[k]));}
+assert.equal(RA.target(g,{kind:'Kraut',habitat:'Ozeanküste, unter Wasser; Tauchen'},offshore),null);
+assert.equal(RA.target(g,{kind:'Kraut',habitat:'Ozeanküste, unter Wasser; Tauchen'},coast).accessMode,'Küstentauchgang (Raster)');
+assert.equal(RA.target(g,{kind:'Fisch',habitat:'See'},at(3,3)).accessMode,'Uferangeln');
+assert.equal(RA.band(regions[0]),2);
+const c=i=>({i,b:biome[i],water:!!g.water[i],coast:!!g.access.coast[i],shore:!!g.access.shore[i]});
+assert.equal(RA.fits(g,{kind:'Fisch',habitat:'See'},c(offshore),lake),false);
+assert.equal(RA.fits(g,{kind:'Fisch',habitat:'offenes Meer'},c(at(3,3)),lake),false);
+assert.equal(RA.fits(g,{kind:'Fisch',habitat:'Fluss'},c(at(3,3)),lake),false);
+assert.equal(RA.fits(g,fish,c(offshore),lake),true);
+assert.equal(RA.fits(g,{name:'Glutkarpfen',kind:'Fisch',habitat:'Thermalgewässer'},c(at(3,3)),new Uint8Array(N)),false);
+assert.equal(RA.cell(g,{x:95,y:5,accessCell:path[0]}),path[0]);
+console.log('PASS: reachable banks, connected boat roundtrip, no disconnected land bypass, coastal diving, fresh/salt separation, thermal requirement, accessCell for blocker checks.');

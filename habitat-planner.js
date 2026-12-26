@@ -64,7 +64,7 @@ const HP205=(()=>{
  }
  // A real, connected volcanic crater water body in a planned dormant volcano.
  // Prefer existing viable volcanic sites on the largest terrain component.
- function thermalLake(w,h,land,values,ice,sites,existing){
+ function thermalLake(w,h,land,values,ice,sites,existing,prefer=()=>0){
   const N=w*h,g={w,h},occupied=new Uint8Array(N);
   for(const l of existing)for(const i of l.cells)occupied[i]=1;
   const near=i=>[0,1,2,3].map(k=>WB205.neighbor(g,i,k));
@@ -85,7 +85,7 @@ const HP205=(()=>{
    if(!connectivity)continue;
    picks.push({site,cells,level,connectivity,dormant:site.activity==='Ruhend'?2:site.activity==='Erloschen'?1:0});
   }
-  picks.sort((a,b)=>b.connectivity-a.connectivity||b.dormant-a.dormant||Number(b.site.wantLake)-Number(a.site.wantLake)||a.site.i-b.site.i);
+  picks.sort((a,b)=>b.connectivity-a.connectivity||prefer(b.site)-prefer(a.site)||b.dormant-a.dormant||Number(b.site.wantLake)-Number(a.site.wantLake)||a.site.i-b.site.i);
   const p=picks[0];if(!p)return null;
   p.site.activity='Ruhend';p.site.wantLake=true;p.site.thermal=true;p.site.inner=[...new Set([...p.site.inner,...p.cells])];
   // Sculpt actual lake bed below its existing volcanic rim; do not make a traversable water cell.

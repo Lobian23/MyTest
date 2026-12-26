@@ -1,0 +1,994 @@
+{
+  "version": "v205.20",
+  "method": "HTML generator in Node DOM/Canvas test double; independently walked raster routes, not full book/sigil mechanics",
+  "results": [
+    {
+      "seed": 230911,
+      "regions": 200,
+      "seaPercent": 40,
+      "status": "Aufbau abgeschlossen",
+      "plan": {
+        "status": "ok",
+        "candidates": 154,
+        "shrineCandidates": 149,
+        "startsTried": 1,
+        "nodes": 14,
+        "preferredStart": 146,
+        "chosenStart": 146,
+        "thermalRegions": [
+          53,
+          83
+        ],
+        "thermalStartConflict": false,
+        "validation": {
+          "ok": true,
+          "errors": [],
+          "minDistance": 5,
+          "siteCount": 8
+        }
+      },
+      "sites": [
+        {
+          "name": "Uraltes Heiligtum",
+          "region": 22,
+          "x": 2566.741666666667,
+          "y": 750.0755208333334,
+          "cell": 38675,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 5
+        },
+        {
+          "name": "Entdeckertempel",
+          "region": 62,
+          "x": 4038.775,
+          "y": 2343.4036458333335,
+          "cell": 120913,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 6
+        },
+        {
+          "name": "Ressourcentempel",
+          "region": 80,
+          "x": 3945.608333333333,
+          "y": 917.7942708333334,
+          "cell": 47463,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 6
+        },
+        {
+          "name": "Gefährtentempel",
+          "region": 106,
+          "x": 3377.2916666666665,
+          "y": 3237.9036458333335,
+          "cell": 166922,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 6
+        },
+        {
+          "name": "Handwerkstempel",
+          "region": 134,
+          "x": 1020.175,
+          "y": 1299.8203125,
+          "cell": 66829,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 5
+        },
+        {
+          "name": "Kochtempel",
+          "region": 163,
+          "x": 172.35833333333332,
+          "y": 3284.4921875,
+          "cell": 168978,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 6
+        },
+        {
+          "name": "Monstertempel",
+          "region": 187,
+          "x": 2566.741666666667,
+          "y": 1765.7057291666667,
+          "cell": 90995,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 6
+        }
+      ],
+      "route": {
+        "wild": 143,
+        "groups": 2000,
+        "opened": 12,
+        "blockers": 12,
+        "unlockErrors": [],
+        "missing": [],
+        "sanctuaryReached": true,
+        "templeVisit": [
+          {
+            "name": "Gefährtentempel",
+            "region": 106,
+            "x": 3377.2916666666665,
+            "y": 3237.9036458333335,
+            "cell": 166922,
+            "metres": 1108.7322916666687
+          },
+          {
+            "name": "Kochtempel",
+            "region": 163,
+            "x": 172.35833333333332,
+            "y": 3284.4921875,
+            "cell": 168978,
+            "metres": 1313.6552083333343
+          },
+          {
+            "name": "Ressourcentempel",
+            "region": 80,
+            "x": 3945.608333333333,
+            "y": 917.7942708333334,
+            "cell": 47463,
+            "metres": 1910.052083333329
+          },
+          {
+            "name": "Entdeckertempel",
+            "region": 62,
+            "x": 4038.775,
+            "y": 2343.4036458333335,
+            "cell": 120913,
+            "metres": 2096.4093749999943
+          },
+          {
+            "name": "Handwerkstempel",
+            "region": 134,
+            "x": 1020.175,
+            "y": 1299.8203125,
+            "cell": 66829,
+            "metres": 2496.9833333333254
+          },
+          {
+            "name": "Monstertempel",
+            "region": 187,
+            "x": 2566.741666666667,
+            "y": 1765.7057291666667,
+            "cell": 90995,
+            "metres": 5273.495833333312
+          },
+          {
+            "name": "Uraltes Heiligtum",
+            "region": 22,
+            "x": 2566.741666666667,
+            "y": 750.0755208333334,
+            "cell": 38675,
+            "metres": 1015.630208333335
+          }
+        ],
+        "collectionKm": 539.9299822917297,
+        "totalKm": 555.1449406250631,
+        "unreachableLandRegions": 18,
+        "dungeonPending": false
+      },
+      "habitats": {
+        "seed": 230911,
+        "species": 143,
+        "groups": 2000,
+        "thermalCells": 10,
+        "thermalComponents": [
+          5,
+          5
+        ],
+        "stream": 0,
+        "rangeChanges": [
+          12,
+          20,
+          28,
+          53,
+          112,
+          120,
+          133
+        ],
+        "missing": [],
+        "skills": {
+          "Bergbau": 400,
+          "Pflanzenkunde": 400,
+          "Angeln": 400,
+          "Graben": 400,
+          "Insektenfang": 400
+        },
+        "dungeonPending": false
+      },
+      "settlements": "Siedlungsprüfung: keine Strukturkonflikte erkannt · 2 Städte · 7 Dörfer · 1 Weiler · 12 Einzelgehöfte · 108 Gebäude · 176 geplante Bewohner · Städte 2/2 (Abstand −100 m), Dörfer 7/10 (Abstand −200 m)"
+    },
+    {
+      "seed": 230912,
+      "regions": 200,
+      "seaPercent": 40,
+      "status": "Aufbau abgeschlossen",
+      "plan": {
+        "status": "ok",
+        "candidates": 129,
+        "shrineCandidates": 124,
+        "startsTried": 112,
+        "nodes": 13077,
+        "preferredStart": 161,
+        "chosenStart": 82,
+        "thermalRegions": [
+          50
+        ],
+        "thermalStartConflict": false,
+        "validation": {
+          "ok": true,
+          "errors": [],
+          "minDistance": 5,
+          "siteCount": 8
+        }
+      },
+      "sites": [
+        {
+          "name": "Uraltes Heiligtum",
+          "region": 12,
+          "x": 1886.625,
+          "y": 321.4609375,
+          "cell": 16522,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 6
+        },
+        {
+          "name": "Ressourcentempel",
+          "region": 34,
+          "x": 135.09166666666667,
+          "y": 955.0651041666666,
+          "cell": 48974,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 6
+        },
+        {
+          "name": "Handwerkstempel",
+          "region": 138,
+          "x": 3051.2083333333335,
+          "y": 3060.8671875,
+          "cell": 157767,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 6
+        },
+        {
+          "name": "Entdeckertempel",
+          "region": 163,
+          "x": 209.625,
+          "y": 2166.3671875,
+          "cell": 111382,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 9
+        },
+        {
+          "name": "Kochtempel",
+          "region": 172,
+          "x": 423.90833333333336,
+          "y": 3554.7057291666665,
+          "cell": 182925,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 14
+        },
+        {
+          "name": "Gefährtentempel",
+          "region": 192,
+          "x": 1374.2083333333333,
+          "y": 1914.7890625,
+          "cell": 98547,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 8
+        },
+        {
+          "name": "Monstertempel",
+          "region": 200,
+          "x": 2222.025,
+          "y": 1775.0234375,
+          "cell": 91438,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 5
+        }
+      ],
+      "route": {
+        "wild": 143,
+        "groups": 2000,
+        "opened": 12,
+        "blockers": 12,
+        "unlockErrors": [],
+        "missing": [],
+        "sanctuaryReached": true,
+        "templeVisit": [
+          {
+            "name": "Gefährtentempel",
+            "region": 192,
+            "x": 1374.2083333333333,
+            "y": 1914.7890625,
+            "cell": 98547,
+            "metres": 447.23854166666655
+          },
+          {
+            "name": "Monstertempel",
+            "region": 200,
+            "x": 2222.025,
+            "y": 1775.0234375,
+            "cell": 91438,
+            "metres": 987.5822916666692
+          },
+          {
+            "name": "Entdeckertempel",
+            "region": 163,
+            "x": 209.625,
+            "y": 2166.3671875,
+            "cell": 111382,
+            "metres": 2403.7437499999937
+          },
+          {
+            "name": "Ressourcentempel",
+            "region": 34,
+            "x": 135.09166666666667,
+            "y": 955.0651041666666,
+            "cell": 48974,
+            "metres": 1565.3354166666645
+          },
+          {
+            "name": "Kochtempel",
+            "region": 172,
+            "x": 423.90833333333336,
+            "y": 3554.7057291666665,
+            "cell": 182925,
+            "metres": 1658.476041666664
+          },
+          {
+            "name": "Handwerkstempel",
+            "region": 138,
+            "x": 3051.2083333333335,
+            "y": 3060.8671875,
+            "cell": 157767,
+            "metres": 3158.409374999989
+          },
+          {
+            "name": "Uraltes Heiligtum",
+            "region": 12,
+            "x": 1886.625,
+            "y": 321.4609375,
+            "cell": 16522,
+            "metres": 2003.1770833333285
+          }
+        ],
+        "collectionKm": 540.6652833334158,
+        "totalKm": 552.8892458334159,
+        "unreachableLandRegions": 36,
+        "dungeonPending": false
+      },
+      "habitats": {
+        "seed": 230912,
+        "species": 143,
+        "groups": 2000,
+        "thermalCells": 5,
+        "thermalComponents": [
+          5
+        ],
+        "stream": 1,
+        "rangeChanges": [
+          2,
+          40,
+          50,
+          58,
+          187,
+          196
+        ],
+        "missing": [],
+        "skills": {
+          "Bergbau": 400,
+          "Pflanzenkunde": 400,
+          "Angeln": 400,
+          "Graben": 400,
+          "Insektenfang": 400
+        },
+        "dungeonPending": false
+      },
+      "settlements": "Siedlungsprüfung: keine Strukturkonflikte erkannt · 2 Städte · 8 Dörfer · 2 Weiler · 11 Einzelgehöfte · 106 Gebäude · 178 geplante Bewohner · Städte 2/2 (Abstand −200 m), Dörfer 8/8 (Abstand −200 m)"
+    },
+    {
+      "seed": 230913,
+      "regions": 200,
+      "seaPercent": 40,
+      "status": "Aufbau abgeschlossen",
+      "plan": {
+        "status": "ok",
+        "candidates": 145,
+        "shrineCandidates": 143,
+        "startsTried": 2,
+        "nodes": 479,
+        "preferredStart": 163,
+        "chosenStart": 164,
+        "thermalRegions": [
+          66,
+          97
+        ],
+        "thermalStartConflict": false,
+        "validation": {
+          "ok": true,
+          "errors": [],
+          "minDistance": 5,
+          "siteCount": 8
+        }
+      },
+      "sites": [
+        {
+          "name": "Entdeckertempel",
+          "region": 57,
+          "x": 4234.425,
+          "y": 125.7890625,
+          "cell": 6694,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 2
+        },
+        {
+          "name": "Kochtempel",
+          "region": 74,
+          "x": 4169.208333333333,
+          "y": 1933.4244791666667,
+          "cell": 99807,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 6
+        },
+        {
+          "name": "Handwerkstempel",
+          "region": 76,
+          "x": 3358.6583333333333,
+          "y": 712.8046875,
+          "cell": 36840,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 5
+        },
+        {
+          "name": "Uraltes Heiligtum",
+          "region": 101,
+          "x": 3032.575,
+          "y": 2576.3463541666665,
+          "cell": 132805,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 6
+        },
+        {
+          "name": "Monstertempel",
+          "region": 130,
+          "x": 2287.241666666667,
+          "y": 2846.5598958333335,
+          "cell": 146645,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 6
+        },
+        {
+          "name": "Gefährtentempel",
+          "region": 152,
+          "x": 1290.3583333333333,
+          "y": 1812.2942708333333,
+          "cell": 93258,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 9
+        },
+        {
+          "name": "Ressourcentempel",
+          "region": 182,
+          "x": 2399.0416666666665,
+          "y": 1644.5755208333333,
+          "cell": 84737,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 9
+        }
+      ],
+      "route": {
+        "wild": 143,
+        "groups": 2000,
+        "opened": 12,
+        "blockers": 12,
+        "unlockErrors": [],
+        "missing": [],
+        "sanctuaryReached": true,
+        "templeVisit": [
+          {
+            "name": "Entdeckertempel",
+            "region": 57,
+            "x": 4234.425,
+            "y": 125.7890625,
+            "cell": 6694,
+            "metres": 1453.4802083333327
+          },
+          {
+            "name": "Handwerkstempel",
+            "region": 76,
+            "x": 3358.6583333333333,
+            "y": 712.8046875,
+            "cell": 36840,
+            "metres": 1462.782291666666
+          },
+          {
+            "name": "Kochtempel",
+            "region": 74,
+            "x": 4169.208333333333,
+            "y": 1933.4244791666667,
+            "cell": 99807,
+            "metres": 2031.1697916666615
+          },
+          {
+            "name": "Ressourcentempel",
+            "region": 182,
+            "x": 2399.0416666666665,
+            "y": 1644.5755208333333,
+            "cell": 84737,
+            "metres": 2059.015624999996
+          },
+          {
+            "name": "Monstertempel",
+            "region": 130,
+            "x": 2287.241666666667,
+            "y": 2846.5598958333335,
+            "cell": 146645,
+            "metres": 1313.7843749999995
+          },
+          {
+            "name": "Gefährtentempel",
+            "region": 152,
+            "x": 1290.3583333333333,
+            "y": 1812.2942708333333,
+            "cell": 93258,
+            "metres": 2031.1489583333282
+          },
+          {
+            "name": "Uraltes Heiligtum",
+            "region": 101,
+            "x": 3032.575,
+            "y": 2576.3463541666665,
+            "cell": 132805,
+            "metres": 2506.268749999997
+          }
+        ],
+        "collectionKm": 513.087029166762,
+        "totalKm": 525.9446791667621,
+        "unreachableLandRegions": 14,
+        "dungeonPending": false
+      },
+      "habitats": {
+        "seed": 230913,
+        "species": 143,
+        "groups": 2000,
+        "thermalCells": 10,
+        "thermalComponents": [
+          5,
+          5
+        ],
+        "stream": 1,
+        "rangeChanges": [
+          29,
+          38,
+          39,
+          57,
+          66,
+          81,
+          82,
+          177
+        ],
+        "missing": [],
+        "skills": {
+          "Bergbau": 400,
+          "Pflanzenkunde": 400,
+          "Angeln": 400,
+          "Graben": 400,
+          "Insektenfang": 400
+        },
+        "dungeonPending": false
+      },
+      "settlements": "Siedlungsprüfung: keine Strukturkonflikte erkannt · 2 Städte · 6 Dörfer · 4 Weiler · 11 Einzelgehöfte · 109 Gebäude · 177 geplante Bewohner · Städte 2/3 (Abstand −200 m), Dörfer 6/6 (Abstand −0 m)"
+    },
+    {
+      "seed": 230911,
+      "regions": 250,
+      "seaPercent": 40,
+      "status": "Aufbau abgeschlossen",
+      "plan": {
+        "status": "ok",
+        "candidates": 190,
+        "shrineCandidates": 185,
+        "startsTried": 1,
+        "nodes": 6,
+        "preferredStart": 208,
+        "chosenStart": 208,
+        "thermalRegions": [
+          70,
+          106
+        ],
+        "thermalStartConflict": false,
+        "validation": {
+          "ok": true,
+          "errors": [],
+          "minDistance": 5,
+          "siteCount": 8
+        }
+      },
+      "sites": [
+        {
+          "name": "Monstertempel",
+          "region": 64,
+          "x": 4536.458333333333,
+          "y": 776.0416666666666,
+          "cell": 35955,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 5
+        },
+        {
+          "name": "Kochtempel",
+          "region": 77,
+          "x": 4046.875,
+          "y": 2526.0416666666665,
+          "cell": 116548,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 6
+        },
+        {
+          "name": "Handwerkstempel",
+          "region": 112,
+          "x": 2817.7083333333335,
+          "y": 2942.7083333333335,
+          "cell": 135630,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 9
+        },
+        {
+          "name": "Entdeckertempel",
+          "region": 137,
+          "x": 3838.5416666666665,
+          "y": 3661.4583333333335,
+          "cell": 168848,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 6
+        },
+        {
+          "name": "Gefährtentempel",
+          "region": 172,
+          "x": 567.7083333333334,
+          "y": 1588.5416666666667,
+          "cell": 73014,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 9
+        },
+        {
+          "name": "Uraltes Heiligtum",
+          "region": 195,
+          "x": 1473.9583333333333,
+          "y": 3755.2083333333335,
+          "cell": 172941,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 3
+        },
+        {
+          "name": "Ressourcentempel",
+          "region": 230,
+          "x": 2578.125,
+          "y": 1453.125,
+          "cell": 66967,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 5
+        }
+      ],
+      "route": {
+        "wild": 143,
+        "groups": 2500,
+        "opened": 15,
+        "blockers": 15,
+        "unlockErrors": [],
+        "missing": [],
+        "sanctuaryReached": true,
+        "templeVisit": [
+          {
+            "name": "Ressourcentempel",
+            "region": 230,
+            "x": 2578.125,
+            "y": 1453.125,
+            "cell": 66967,
+            "metres": 1270.8333333333337
+          },
+          {
+            "name": "Kochtempel",
+            "region": 77,
+            "x": 4046.875,
+            "y": 2526.0416666666665,
+            "cell": 116548,
+            "metres": 2541.6666666666656
+          },
+          {
+            "name": "Entdeckertempel",
+            "region": 137,
+            "x": 3838.5416666666665,
+            "y": 3661.4583333333335,
+            "cell": 168848,
+            "metres": 1343.750000000001
+          },
+          {
+            "name": "Handwerkstempel",
+            "region": 112,
+            "x": 2817.7083333333335,
+            "y": 2942.7083333333335,
+            "cell": 135630,
+            "metres": 1739.5833333333371
+          },
+          {
+            "name": "Monstertempel",
+            "region": 64,
+            "x": 4536.458333333333,
+            "y": 776.0416666666666,
+            "cell": 35955,
+            "metres": 3552.0833333333176
+          },
+          {
+            "name": "Gefährtentempel",
+            "region": 172,
+            "x": 567.7083333333334,
+            "y": 1588.5416666666667,
+            "cell": 73014,
+            "metres": 2968.7499999999927
+          },
+          {
+            "name": "Uraltes Heiligtum",
+            "region": 195,
+            "x": 1473.9583333333333,
+            "y": 3755.2083333333335,
+            "cell": 172941,
+            "metres": 4010.4166666666442
+          }
+        ],
+        "collectionKm": 664.1041666666615,
+        "totalKm": 681.5312499999949,
+        "unreachableLandRegions": 18,
+        "dungeonPending": false
+      },
+      "habitats": {
+        "seed": 230911,
+        "species": 143,
+        "groups": 2500,
+        "thermalCells": 10,
+        "thermalComponents": [
+          5,
+          5
+        ],
+        "stream": 0,
+        "rangeChanges": [
+          13,
+          109
+        ],
+        "missing": [],
+        "skills": {
+          "Bergbau": 500,
+          "Pflanzenkunde": 500,
+          "Angeln": 500,
+          "Graben": 500,
+          "Insektenfang": 500
+        },
+        "dungeonPending": false
+      },
+      "settlements": "Siedlungsprüfung: keine Strukturkonflikte erkannt · 2 Städte · 5 Dörfer · 2 Weiler · 14 Einzelgehöfte · 90 Gebäude · 140 geplante Bewohner · Städte 2/2 (Abstand −0 m), Dörfer 5/5 (Abstand −0 m)"
+    },
+    {
+      "seed": 230913,
+      "regions": 300,
+      "seaPercent": 40,
+      "status": "Aufbau abgeschlossen",
+      "plan": {
+        "status": "ok",
+        "candidates": 218,
+        "shrineCandidates": 212,
+        "startsTried": 1,
+        "nodes": 6,
+        "preferredStart": 241,
+        "chosenStart": 241,
+        "thermalRegions": [
+          103,
+          154,
+          153
+        ],
+        "thermalStartConflict": false,
+        "validation": {
+          "ok": true,
+          "errors": [],
+          "minDistance": 5,
+          "siteCount": 8
+        }
+      },
+      "sites": [
+        {
+          "name": "Handwerkstempel",
+          "region": 20,
+          "x": 2732.7947916666667,
+          "y": 302.4036458333333,
+          "cell": 12719,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 6
+        },
+        {
+          "name": "Gefährtentempel",
+          "region": 68,
+          "x": 713.1510416666666,
+          "y": 918.6223958333334,
+          "cell": 38462,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 5
+        },
+        {
+          "name": "Ressourcentempel",
+          "region": 81,
+          "x": 4661.155208333334,
+          "y": 279.5807291666667,
+          "cell": 11928,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 3
+        },
+        {
+          "name": "Entdeckertempel",
+          "region": 138,
+          "x": 4855.132291666667,
+          "y": 1728.8359375,
+          "cell": 72905,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 6
+        },
+        {
+          "name": "Uraltes Heiligtum",
+          "region": 142,
+          "x": 2641.5114583333334,
+          "y": 2949.8619791666665,
+          "cell": 124071,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 5
+        },
+        {
+          "name": "Kochtempel",
+          "region": 149,
+          "x": 3851.015625,
+          "y": 2961.2734375,
+          "cell": 124657,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 6
+        },
+        {
+          "name": "Monstertempel",
+          "region": 265,
+          "x": 2002.528125,
+          "y": 1614.7213541666667,
+          "cell": 67855,
+          "initial": true,
+          "allOpen": true,
+          "terrain": 9
+        }
+      ],
+      "route": {
+        "wild": 143,
+        "groups": 3000,
+        "opened": 18,
+        "blockers": 18,
+        "unlockErrors": [],
+        "missing": [],
+        "sanctuaryReached": true,
+        "templeVisit": [
+          {
+            "name": "Entdeckertempel",
+            "region": 138,
+            "x": 4855.132291666667,
+            "y": 1728.8359375,
+            "cell": 72905,
+            "metres": 2464.7562499999985
+          },
+          {
+            "name": "Ressourcentempel",
+            "region": 81,
+            "x": 4661.155208333334,
+            "y": 279.5807291666667,
+            "cell": 11928,
+            "metres": 1643.2322916666642
+          },
+          {
+            "name": "Gefährtentempel",
+            "region": 68,
+            "x": 713.1510416666666,
+            "y": 918.6223958333334,
+            "cell": 38462,
+            "metres": 2168.037499999996
+          },
+          {
+            "name": "Handwerkstempel",
+            "region": 20,
+            "x": 2732.7947916666667,
+            "y": 302.4036458333333,
+            "cell": 12719,
+            "metres": 3252.0249999999983
+          },
+          {
+            "name": "Monstertempel",
+            "region": 265,
+            "x": 2002.528125,
+            "y": 1614.7213541666667,
+            "cell": 67855,
+            "metres": 4781.2447916666615
+          },
+          {
+            "name": "Kochtempel",
+            "region": 149,
+            "x": 3851.015625,
+            "y": 2961.2734375,
+            "cell": 124657,
+            "metres": 5385.860416666637
+          },
+          {
+            "name": "Uraltes Heiligtum",
+            "region": 142,
+            "x": 2641.5114583333334,
+            "y": 2949.8619791666665,
+            "cell": 124071,
+            "metres": 5328.8114583333245
+          }
+        ],
+        "collectionKm": 786.7805447916365,
+        "totalKm": 811.8045124999696,
+        "unreachableLandRegions": 17,
+        "dungeonPending": false
+      },
+      "habitats": {
+        "seed": 230913,
+        "species": 143,
+        "groups": 3000,
+        "thermalCells": 10,
+        "thermalComponents": [
+          5,
+          5
+        ],
+        "stream": 0,
+        "rangeChanges": [
+          29,
+          80,
+          121,
+          190,
+          238,
+          287
+        ],
+        "missing": [],
+        "skills": {
+          "Bergbau": 600,
+          "Pflanzenkunde": 600,
+          "Angeln": 600,
+          "Graben": 600,
+          "Insektenfang": 600
+        },
+        "dungeonPending": false
+      },
+      "settlements": "Siedlungsprüfung: keine Strukturkonflikte erkannt · 2 Städte · 7 Dörfer · 0 Weiler · 16 Einzelgehöfte · 105 Gebäude · 180 geplante Bewohner · Städte 2/2 (Abstand −0 m), Dörfer 7/7 (Abstand −100 m)"
+    }
+  ]
+}

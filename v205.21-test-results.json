@@ -1,0 +1,200 @@
+{
+  "version": "v205.21",
+  "status": "Node DOM-/Canvas-Testdouble und unabhängige Rasterprüfung; echte Browserprüfung zunächst ausstehend; Unity nicht geprüft",
+  "runs": [
+    {
+      "seed": 239616,
+      "regions": 200,
+      "dungeon": {
+        "x": 4126.941666666667,
+        "y": 2049.5546875,
+        "w": 10,
+        "h": 10,
+        "id": "RD-001",
+        "name": "Ressourcendungeon",
+        "type": "Ressourcendungeon (Prototyp)",
+        "region": 80,
+        "dungeon": true,
+        "resource": "Versteinertes Holz",
+        "tier": 6,
+        "skill": "Graben",
+        "time": "Ganztägig",
+        "entranceCell": 106043,
+        "graph": {
+          "start": "entrance",
+          "nodes": [
+            {
+              "id": "entrance"
+            },
+            {
+              "id": "stock",
+              "resource": "Versteinertes Holz"
+            }
+          ],
+          "edges": [
+            {
+              "from": "entrance",
+              "to": "stock",
+              "requirements": []
+            }
+          ]
+        },
+        "requiresSeals": 0,
+        "optionalFinale": false
+      },
+      "groups": 2000,
+      "unique": 143,
+      "opened": 12,
+      "missing": [],
+      "routeStatus": "2000/2000 Vorkommen gesammelt · 481.27 km · 0 nicht verifiziert/erreichbar · 0 fehlende Arten · 12/12 Wegblocker geöffnet.  | Dungeon: logische Kammer erreicht · Rastertest: Boot/Tauchen als Hin- und Rückweg zum Ufer, Boot vor Ort angenommen; keine 3D-Navigation.",
+      "temples": [
+        "Handwerkstempel",
+        "Entdeckertempel",
+        "Gefährtentempel",
+        "Kochtempel",
+        "Monstertempel",
+        "Ressourcentempel",
+        "Uraltes Heiligtum"
+      ],
+      "sanctuaryReached": true,
+      "km": 494.7138666667036,
+      "specialPlan": {
+        "status": "ok",
+        "candidates": 153,
+        "shrineCandidates": 144,
+        "startsTried": 2,
+        "nodes": 445,
+        "preferredStart": 192,
+        "chosenStart": 193,
+        "thermalRegions": [
+          20,
+          148
+        ],
+        "thermalStartConflict": false,
+        "validation": {
+          "ok": true,
+          "errors": [],
+          "minDistance": 5,
+          "siteCount": 8
+        }
+      }
+    },
+    {
+      "seed": 239620,
+      "regions": 250,
+      "dungeon": {
+        "x": 3489.7916666666665,
+        "y": 1229.375,
+        "w": 10,
+        "h": 10,
+        "id": "RD-001",
+        "name": "Ressourcendungeon",
+        "type": "Ressourcendungeon (Prototyp)",
+        "region": 89,
+        "dungeon": true,
+        "resource": "Versteinerte Drachenschuppen",
+        "tier": 9,
+        "skill": "Graben",
+        "time": "Ganztägig",
+        "entranceCell": 56975,
+        "graph": {
+          "start": "entrance",
+          "nodes": [
+            {
+              "id": "entrance"
+            },
+            {
+              "id": "stock",
+              "resource": "Versteinerte Drachenschuppen"
+            }
+          ],
+          "edges": [
+            {
+              "from": "entrance",
+              "to": "stock",
+              "requirements": []
+            }
+          ]
+        },
+        "requiresSeals": 0,
+        "optionalFinale": false
+      },
+      "groups": 2500,
+      "unique": 143,
+      "opened": 15,
+      "missing": [],
+      "routeStatus": "2500/2500 Vorkommen gesammelt · 598.27 km · 0 nicht verifiziert/erreichbar · 0 fehlende Arten · 15/15 Wegblocker geöffnet.  | Dungeon: logische Kammer erreicht · Rastertest: Boot/Tauchen als Hin- und Rückweg zum Ufer, Boot vor Ort angenommen; keine 3D-Navigation.",
+      "temples": [
+        "Kochtempel",
+        "Monstertempel",
+        "Ressourcentempel",
+        "Gefährtentempel",
+        "Entdeckertempel",
+        "Handwerkstempel",
+        "Uraltes Heiligtum"
+      ],
+      "sanctuaryReached": true,
+      "km": 619.7500000000038,
+      "specialPlan": {
+        "status": "ok",
+        "candidates": 189,
+        "shrineCandidates": 183,
+        "startsTried": 1,
+        "nodes": 6,
+        "preferredStart": 216,
+        "chosenStart": 216,
+        "thermalRegions": [
+          146
+        ],
+        "thermalStartConflict": false,
+        "validation": {
+          "ok": true,
+          "errors": [],
+          "minDistance": 5,
+          "siteCount": 8
+        }
+      }
+    },
+    {
+      "seed": 230911,
+      "regions": 200,
+      "dungeon": null,
+      "groups": 2000,
+      "unique": 143,
+      "opened": 12,
+      "missing": [],
+      "routeStatus": "2000/2000 Vorkommen gesammelt · 539.93 km · 0 nicht verifiziert/erreichbar · 0 fehlende Arten · 12/12 Wegblocker geöffnet.  | Dungeon: kein exklusiver Fundort · Rastertest: Boot/Tauchen als Hin- und Rückweg zum Ufer, Boot vor Ort angenommen; keine 3D-Navigation.",
+      "temples": [
+        "Gefährtentempel",
+        "Kochtempel",
+        "Ressourcentempel",
+        "Entdeckertempel",
+        "Handwerkstempel",
+        "Monstertempel",
+        "Uraltes Heiligtum"
+      ],
+      "sanctuaryReached": true,
+      "km": 555.1449406250631,
+      "specialPlan": {
+        "status": "ok",
+        "candidates": 154,
+        "shrineCandidates": 149,
+        "startsTried": 1,
+        "nodes": 14,
+        "preferredStart": 146,
+        "chosenStart": 146,
+        "thermalRegions": [
+          53,
+          83
+        ],
+        "thermalStartConflict": false,
+        "validation": {
+          "ok": true,
+          "errors": [],
+          "minDistance": 5,
+          "siteCount": 8
+        }
+      }
+    }
+  ]
+}

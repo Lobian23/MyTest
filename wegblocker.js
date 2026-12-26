@@ -51,7 +51,7 @@ const WB205 = (() => {
   for(const r of g.regions){const x0=Math.max(0,Math.ceil(r.x*g.w/g.W-.5)),x1=Math.min(g.w,Math.ceil((r.x+r.w)*g.w/g.W-.5)),y0=Math.max(0,Math.ceil(r.y*g.h/g.H-.5)),y1=Math.min(g.h,Math.ceil((r.y+r.h)*g.h/g.H-.5));for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++)regionOf[y*g.w+x]=r.id;}
   for(const site of g.sites){const x0=clamp(Math.floor(site.x*g.w/g.W),0,g.w-1),x1=clamp(Math.floor((site.x+site.w)*g.w/g.W),0,g.w-1),y0=clamp(Math.floor(site.y*g.h/g.H),0,g.h-1),y1=clamp(Math.floor((site.y+site.h)*g.h/g.H),0,g.h-1);for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)reserved[y*g.w+x]=1;const i=cell(g,site.x+site.w/2,site.y+site.h/2);if(!site.special)marked[i]=1;}
   const poiPrefix=new Int32Array(base.count+1),specialPrefix=new Int32Array(base.count+1);
-  for(const r of g.regions)for(const site of [r.startStone,r.bookSite])if(site){const t=base.tin[cell(g,site.x,site.y)];if(t>=0)specialPrefix[t+1]++;}
+  for(const r of g.regions)for(const site of [r.startStone,r.bookSite,r.resourceDungeon])if(site){const t=base.tin[site.entranceCell??cell(g,site.x,site.y)];if(t>=0)specialPrefix[t+1]++;}
   for(const a of g.groups){if(a.dungeon||a.prototypeHabitat||a.tier<1||a.tier>10)continue;const t=base.tin[(Number.isInteger(a.accessCell)?a.accessCell:cell(g,a.x,a.y))];if(t>=0)groupsByTier[a.tier][t+1]+=a.count;}
   for(let i=0;i<base.count;i++){poiPrefix[i+1]=marked[base.order[i]];for(let t=1;t<=10;t++)groupsByTier[t][i+1]+=groupsByTier[t][i];poiPrefix[i+1]+=poiPrefix[i];specialPrefix[i+1]+=specialPrefix[i];}
   const sum=(arr,intervals)=>intervals.reduce((s,[a,b])=>s+arr[b]-arr[a],0),candidates=[];

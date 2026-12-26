@@ -1,0 +1,11 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const {RA,WB,DR}=vm.runInNewContext(fs.readFileSync('wegblocker.js','utf8').split('let wbState205=')[0]+'\n'+fs.readFileSync('resource-access.js','utf8')+'\n'+fs.readFileSync('dungeon-resource.js','utf8')+'\n({RA:RA205,WB:WB205,DR:DR205})');
+const w=10,h=10,N=w*h,land=new Uint8Array(N).fill(11),zero=new Uint8Array(N),heights=new Float32Array(N);
+const regions=[{id:1,x:0,y:0,w:50,h:100,monsterRange:'1',startStone:{x:5,y:5}},{id:2,x:50,y:0,w:50,h:100,monsterRange:'21–30'}];
+const g=RA.makeGrid(land,w,h,100,100,regions,zero,zero,heights);g.access=RA.access(g);
+const a={name:'Silber',tier:3,kind:'Erz',skill:'Bergbau',habitat:'Gebirge'},site={i:55,px:55,py:55,b:11,water:false,accessMode:'Land'},r=regions[1],pools=new Map([[a.name,[{r,sites:[site]}]]]);
+const d=DR.plan(g,[a],pools,[],()=>0.5);assert.ok(d);const group={name:a.name,tier:a.tier,dungeonId:d.id,accessCell:d.entranceCell};assert.ok(DR.canCollect(d,group));
+assert.equal(DR.canCollect({...d,requiresSeals:6},group),false);assert.equal(DR.canCollect({...d,optionalFinale:true},group),false);assert.equal(DR.canCollect({...d,graph:{...d.graph,edges:[]}},group),false);assert.equal(DR.canCollect({...d,graph:{...d.graph,edges:[{from:'entrance',to:'stock',requirements:['Siegel']}]}},group),false);
+assert.equal(DR.plan(g,[a],pools,[{region:2,x:50,y:50,w:10,h:10}],()=>0.5),null);assert.equal(DR.plan(g,[a],pools,[],()=>0.5).id,d.id);
+let b={...a,name:'Gold'};pools.set(b.name,[{r,sites:[site]}]);assert.equal(DR.plan(g,[a,b],pools,[],()=>0.5),null);
+console.log('PASS: valid independent entrance, seed stability, no circular seal gate, blocked chamber rejected, real footprint and remaining species protected.');

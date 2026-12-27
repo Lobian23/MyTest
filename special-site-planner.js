@@ -1,5 +1,20 @@
-/* v205.20 – joint start/temple/sanctuary packing, toroidal edge adjacency. */
+/* v205.23 – five independent book temples, start and sanctuary, toroidal edge adjacency. */
 const SP205=(()=>{
+ const temples=Object.freeze([
+  Object.freeze({book:'Entdeckerbuch',name:'Entdeckertempel',color:'#378cff',seal:'Siegel der Erkenntnis'}),
+  Object.freeze({book:'Monsterbuch',name:'Monstertempel',color:'#ed4545',seal:'Siegel der Tapferkeit'}),
+  Object.freeze({book:'Handwerksbuch',name:'Handwerkstempel',color:'#f59432',seal:'Siegel der Schöpfung'}),
+  Object.freeze({book:'Kochbuch',name:'Kochtempel',color:'#ebcb43',seal:'Siegel der Lebenskraft'}),
+  Object.freeze({book:'Gefährtenbuch',name:'Gefährtentempel',color:'#39c96b',seal:'Siegel der Verbundenheit'})
+ ]);
+ const templeCount=temples.length,bookSiteCount=templeCount+1,siteCount=bookSiteCount+1;
+ const shrineName='Uraltes Heiligtum';
+ function assign(plan){
+  if(plan.status!=='ok'||plan.temples.length!==templeCount)return 0;
+  for(let i=0;i<templeCount;i++){const a=plan.temples[i];a.r.bookSite={...temples[i],x:a.temple.x,y:a.temple.y,size:30,dungeon:false};}
+  const a=plan.shrine;a.r.bookSite={x:a.shrine.x,y:a.shrine.y,name:shrineName,color:'#e5e5e5',size:50,dungeon:true,requiredSeals:temples.map(t=>t.seal)};
+  return bookSiteCount;
+ }
  function graph(regions,W,H){
   const n=regions.length,neighbors=Array.from({length:n},()=>[]);
   const touch=(a,b)=>{for(const dx of [-W,0,W])for(const dy of [-H,0,H]){const x=b.x+dx,y=b.y+dy;if(((a.x+a.w===x||x+b.w===a.x)&&Math.min(a.y+a.h,y+b.h)>Math.max(a.y,y))||((a.y+a.h===y||y+b.h===a.y)&&Math.min(a.x+a.w,x+b.w)>Math.max(a.x,x)))return true;}return false;};
@@ -52,10 +67,10 @@ const SP205=(()=>{
    }return null;
   }
   for(const s of startOrder){if(!s.start)continue;startsTried++;
-   const available=temples.filter(a=>compatible(s,a));if(available.length<6)continue;
-   if(colorSort(available).bounds.at(-1)<6)continue;
+   const available=temples.filter(a=>compatible(s,a));if(available.length<templeCount)continue;
+   if(colorSort(available).bounds.at(-1)<templeCount)continue;
    for(const h of shrines){if(!compatible(s,h))continue;
-    const rest=search(available.filter(a=>compatible(h,a)),6);
+    const rest=search(available.filter(a=>compatible(h,a)),templeCount);
     if(rest)return {start:s,shrine:h,temples:rest,nodes,startsTried,status:'ok'};
     if(limited)return {nodes,startsTried,status:'limit'};
    }
@@ -64,7 +79,9 @@ const SP205=(()=>{
  }
  function validate(regions,W,H,g){
   const starts=regions.filter(r=>r.startStone),books=regions.filter(r=>r.bookSite),sites=[...starts.map(r=>({r,p:r.startStone,size:20})),...books.map(r=>({r,p:r.bookSite,size:r.bookSite.dungeon?50:30}))],errors=[];
-  if(starts.length!==1||books.length!==7||books.filter(r=>r.bookSite.dungeon).length!==1||new Set(books.map(r=>r.bookSite.name)).size!==7||new Set(sites.map(a=>a.r.id)).size!==8)errors.push('nicht alle 8 verschiedenen Pflichtorte');
+  if(starts.length!==1||books.length!==bookSiteCount||books.filter(r=>r.bookSite.dungeon).length!==1||new Set(books.map(r=>r.bookSite.name)).size!==bookSiteCount||new Set(sites.map(a=>a.r.id)).size!==siteCount)errors.push('nicht alle '+siteCount+' verschiedenen Pflichtorte');
+  for(const t of temples){const x=books.find(r=>r.bookSite.name===t.name)?.bookSite;if(!x||x.book!==t.book||x.seal!==t.seal||x.color!==t.color||x.dungeon||x.size!==30)errors.push('Tempel fehlt/ungültig: '+t.name);}
+  const shrine=books.find(r=>r.bookSite.name===shrineName)?.bookSite;if(!shrine||!shrine.dungeon||shrine.size!==50||JSON.stringify(shrine.requiredSeals)!==JSON.stringify(temples.map(t=>t.seal)))errors.push('Heiligtum fehlt/ungültig: fünf Siegel nötig');
   if(starts[0]?.monsterRange!=='1')errors.push('kein Level-1-Start');
   const G=graph(regions,W,H),land=g.access.land;
   let minDistance=Infinity;
@@ -79,6 +96,6 @@ const SP205=(()=>{
   }
   return {ok:errors.length===0,errors,minDistance:Number.isFinite(minDistance)?minDistance:null,siteCount:sites.length};
  }
- return {graph,candidates,plan,validate};
+ return {graph,candidates,plan,validate,assign,temples,templeCount,bookSiteCount,siteCount};
 })();
 if(typeof module!=='undefined')module.exports=SP205;

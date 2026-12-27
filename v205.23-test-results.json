@@ -1,0 +1,591 @@
+{
+  "version": "v205.23",
+  "tested": "2026-12-27",
+  "rows": [
+    {
+      "seed": 230911,
+      "regions": 200,
+      "siteCheck": {
+        "seed": 230911,
+        "regions": 200,
+        "start": 146,
+        "shrine": 120,
+        "sites": 7,
+        "requiredPairs": 21,
+        "minTransitions": 5,
+        "allInitiallyReachable": true,
+        "allFootprintsValid": true,
+        "plan": {
+          "status": "ok",
+          "candidates": 154,
+          "shrineCandidates": 149,
+          "startsTried": 1,
+          "nodes": 6,
+          "preferredStart": 146,
+          "chosenStart": 146,
+          "thermalRegions": [
+            53,
+            83
+          ],
+          "thermalStartConflict": false,
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "minDistance": 5,
+            "siteCount": 7
+          }
+        }
+      },
+      "habitatCheck": {
+        "seed": 230911,
+        "species": 143,
+        "groups": 2000,
+        "cropFirst": 28,
+        "totalGroups": 2028,
+        "thermalCells": 10,
+        "thermalComponents": [
+          5,
+          5
+        ],
+        "stream": 0,
+        "rangeChanges": [
+          12,
+          20,
+          28,
+          53,
+          112,
+          120,
+          133
+        ],
+        "missing": [],
+        "skills": {
+          "Bergbau": 400,
+          "Pflanzenkunde": 400,
+          "Angeln": 400,
+          "Graben": 400,
+          "Insektenfang": 400
+        },
+        "dungeonPending": false
+      },
+      "resourceCount": 2028,
+      "resourceCollected": 2028,
+      "activeSpecies": 171,
+      "cropUnlocked": 28,
+      "blockers": 12,
+      "blockersOpened": 12,
+      "temples": 5,
+      "templesVisited": 5,
+      "shrineReached": true,
+      "dungeonExclusive": [],
+      "resourceDistanceKm": 543.153666666726,
+      "totalDistanceKm": 554.5578052083927,
+      "status": "2028/2028 Vorkommen gesammelt · 543.15 km · 0 nicht verifiziert/erreichbar · 0 fehlende Arten · 12/12 Wegblocker geöffnet.  | Dungeon: kein exklusiver Fundort · 28/28 Nutzpflanzen freigeschaltet (Simulation) · Rastertest: Boot/Tauchen als Hin- und Rückweg zum Ufer, Boot vor Ort angenommen; keine 3D-Navigation.",
+      "buildPhase": "Aufbau abgeschlossen",
+      "siteNames": [
+        "Gefährtentempel",
+        "Kochtempel",
+        "Entdeckertempel",
+        "Uraltes Heiligtum",
+        "Handwerkstempel",
+        "Monstertempel"
+      ],
+      "coverage": {
+        "regions": 200,
+        "landRegions": 182,
+        "regionsWithoutReachableLand": [
+          3,
+          5,
+          11,
+          20,
+          21,
+          28,
+          29,
+          31,
+          32,
+          71,
+          72,
+          128,
+          138,
+          180,
+          181,
+          182,
+          197,
+          199
+        ],
+        "anyReachable": 164,
+        "land": 104080,
+        "landReach": 100061,
+        "passable": 103646,
+        "reachable": 100061
+      }
+    },
+    {
+      "seed": 239616,
+      "regions": 200,
+      "siteCheck": {
+        "seed": 239616,
+        "regions": 200,
+        "start": 192,
+        "shrine": 30,
+        "sites": 7,
+        "requiredPairs": 21,
+        "minTransitions": 5,
+        "allInitiallyReachable": true,
+        "allFootprintsValid": true,
+        "plan": {
+          "status": "ok",
+          "candidates": 153,
+          "shrineCandidates": 144,
+          "startsTried": 1,
+          "nodes": 9,
+          "preferredStart": 192,
+          "chosenStart": 192,
+          "thermalRegions": [
+            20,
+            148
+          ],
+          "thermalStartConflict": false,
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "minDistance": 5,
+            "siteCount": 7
+          }
+        }
+      },
+      "habitatCheck": {
+        "seed": 239616,
+        "species": 143,
+        "groups": 2000,
+        "cropFirst": 28,
+        "totalGroups": 2028,
+        "thermalCells": 10,
+        "thermalComponents": [
+          5,
+          5
+        ],
+        "stream": 1,
+        "rangeChanges": [
+          14,
+          16,
+          41,
+          105,
+          141,
+          180
+        ],
+        "missing": [],
+        "skills": {
+          "Graben": 400,
+          "Bergbau": 400,
+          "Pflanzenkunde": 400,
+          "Angeln": 400,
+          "Insektenfang": 400
+        },
+        "dungeonPending": false
+      },
+      "resourceCount": 2028,
+      "resourceCollected": 2028,
+      "activeSpecies": 171,
+      "cropUnlocked": 28,
+      "blockers": 12,
+      "blockersOpened": 12,
+      "temples": 5,
+      "templesVisited": 5,
+      "shrineReached": true,
+      "dungeonExclusive": [
+        {
+          "name": "Versteinertes Holz",
+          "tier": 6,
+          "region": 78
+        }
+      ],
+      "resourceDistanceKm": 475.79012083338563,
+      "totalDistanceKm": 488.6852437500522,
+      "status": "2028/2028 Vorkommen gesammelt · 475.79 km · 0 nicht verifiziert/erreichbar · 0 fehlende Arten · 12/12 Wegblocker geöffnet.  | Dungeon: logische Kammer erreicht · 28/28 Nutzpflanzen freigeschaltet (Simulation) · Rastertest: Boot/Tauchen als Hin- und Rückweg zum Ufer, Boot vor Ort angenommen; keine 3D-Navigation.",
+      "buildPhase": "Aufbau abgeschlossen",
+      "siteNames": [
+        "Uraltes Heiligtum",
+        "Gefährtentempel",
+        "Entdeckertempel",
+        "Handwerkstempel",
+        "Kochtempel",
+        "Monstertempel"
+      ],
+      "coverage": {
+        "regions": 200,
+        "landRegions": 163,
+        "regionsWithoutReachableLand": [
+          8,
+          9,
+          36,
+          37,
+          44,
+          122,
+          198
+        ],
+        "anyReachable": 156,
+        "land": 106599,
+        "landReach": 102911,
+        "passable": 106333,
+        "reachable": 102911
+      }
+    },
+    {
+      "seed": 239620,
+      "regions": 250,
+      "siteCheck": {
+        "seed": 239620,
+        "regions": 250,
+        "start": 216,
+        "shrine": 20,
+        "sites": 7,
+        "requiredPairs": 21,
+        "minTransitions": 5,
+        "allInitiallyReachable": true,
+        "allFootprintsValid": true,
+        "plan": {
+          "status": "ok",
+          "candidates": 189,
+          "shrineCandidates": 183,
+          "startsTried": 1,
+          "nodes": 5,
+          "preferredStart": 216,
+          "chosenStart": 216,
+          "thermalRegions": [
+            146
+          ],
+          "thermalStartConflict": false,
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "minDistance": 5,
+            "siteCount": 7
+          }
+        }
+      },
+      "habitatCheck": {
+        "seed": 239620,
+        "species": 143,
+        "groups": 2500,
+        "cropFirst": 28,
+        "totalGroups": 2528,
+        "thermalCells": 5,
+        "thermalComponents": [
+          5
+        ],
+        "stream": 1,
+        "rangeChanges": [
+          13,
+          19,
+          22,
+          85,
+          145,
+          146
+        ],
+        "missing": [],
+        "skills": {
+          "Graben": 500,
+          "Bergbau": 500,
+          "Pflanzenkunde": 500,
+          "Angeln": 500,
+          "Insektenfang": 500
+        },
+        "dungeonPending": false
+      },
+      "resourceCount": 2528,
+      "resourceCollected": 2528,
+      "activeSpecies": 171,
+      "cropUnlocked": 28,
+      "blockers": 15,
+      "blockersOpened": 15,
+      "temples": 5,
+      "templesVisited": 5,
+      "shrineReached": true,
+      "dungeonExclusive": [
+        {
+          "name": "Versteinerte Drachenschuppen",
+          "tier": 9,
+          "region": 89
+        }
+      ],
+      "resourceDistanceKm": 610.583333333334,
+      "totalDistanceKm": 635.1875000000009,
+      "status": "2528/2528 Vorkommen gesammelt · 610.58 km · 0 nicht verifiziert/erreichbar · 0 fehlende Arten · 15/15 Wegblocker geöffnet.  | Dungeon: logische Kammer erreicht · 28/28 Nutzpflanzen freigeschaltet (Simulation) · Rastertest: Boot/Tauchen als Hin- und Rückweg zum Ufer, Boot vor Ort angenommen; keine 3D-Navigation.",
+      "buildPhase": "Aufbau abgeschlossen",
+      "siteNames": [
+        "Uraltes Heiligtum",
+        "Monstertempel",
+        "Gefährtentempel",
+        "Handwerkstempel",
+        "Kochtempel",
+        "Entdeckertempel"
+      ],
+      "coverage": {
+        "regions": 250,
+        "landRegions": 203,
+        "regionsWithoutReachableLand": [
+          10,
+          33,
+          34,
+          81,
+          120,
+          230
+        ],
+        "anyReachable": 197,
+        "land": 106751,
+        "landReach": 103052,
+        "passable": 106472,
+        "reachable": 103052
+      }
+    },
+    {
+      "seed": 230912,
+      "regions": 200,
+      "siteCheck": {
+        "seed": 230912,
+        "regions": 200,
+        "start": 164,
+        "shrine": 12,
+        "sites": 7,
+        "requiredPairs": 21,
+        "minTransitions": 5,
+        "allInitiallyReachable": true,
+        "allFootprintsValid": true,
+        "plan": {
+          "status": "ok",
+          "candidates": 129,
+          "shrineCandidates": 124,
+          "startsTried": 3,
+          "nodes": 200,
+          "preferredStart": 161,
+          "chosenStart": 164,
+          "thermalRegions": [
+            50
+          ],
+          "thermalStartConflict": false,
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "minDistance": 5,
+            "siteCount": 7
+          }
+        }
+      },
+      "habitatCheck": {
+        "seed": 230912,
+        "species": 143,
+        "groups": 2000,
+        "cropFirst": 28,
+        "totalGroups": 2028,
+        "thermalCells": 5,
+        "thermalComponents": [
+          5
+        ],
+        "stream": 1,
+        "rangeChanges": [
+          2,
+          3,
+          8,
+          40,
+          195,
+          196
+        ],
+        "missing": [],
+        "skills": {
+          "Bergbau": 400,
+          "Pflanzenkunde": 400,
+          "Angeln": 400,
+          "Graben": 400,
+          "Insektenfang": 400
+        },
+        "dungeonPending": false
+      },
+      "resourceCount": 2028,
+      "resourceCollected": 2028,
+      "activeSpecies": 171,
+      "cropUnlocked": 28,
+      "blockers": 12,
+      "blockersOpened": 12,
+      "temples": 5,
+      "templesVisited": 5,
+      "shrineReached": true,
+      "dungeonExclusive": [],
+      "resourceDistanceKm": 642.3978406250736,
+      "totalDistanceKm": 654.7895135417402,
+      "status": "2028/2028 Vorkommen gesammelt · 642.40 km · 0 nicht verifiziert/erreichbar · 0 fehlende Arten · 12/12 Wegblocker geöffnet.  | Dungeon: kein exklusiver Fundort · 28/28 Nutzpflanzen freigeschaltet (Simulation) · Rastertest: Boot/Tauchen als Hin- und Rückweg zum Ufer, Boot vor Ort angenommen; keine 3D-Navigation.",
+      "buildPhase": "Aufbau abgeschlossen",
+      "siteNames": [
+        "Uraltes Heiligtum",
+        "Monstertempel",
+        "Entdeckertempel",
+        "Gefährtentempel",
+        "Kochtempel",
+        "Handwerkstempel"
+      ],
+      "coverage": {
+        "regions": 200,
+        "landRegions": 172,
+        "regionsWithoutReachableLand": [
+          46,
+          51,
+          53,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          73,
+          74,
+          77,
+          78,
+          79,
+          80,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          96,
+          98,
+          99,
+          107,
+          109,
+          112,
+          113,
+          114,
+          117,
+          121,
+          124,
+          185,
+          191
+        ],
+        "anyReachable": 136,
+        "land": 111047,
+        "landReach": 95065,
+        "passable": 110501,
+        "reachable": 95065
+      }
+    },
+    {
+      "seed": 230913,
+      "regions": 300,
+      "siteCheck": {
+        "seed": 230913,
+        "regions": 300,
+        "start": 241,
+        "shrine": 142,
+        "sites": 7,
+        "requiredPairs": 21,
+        "minTransitions": 5,
+        "allInitiallyReachable": true,
+        "allFootprintsValid": true,
+        "plan": {
+          "status": "ok",
+          "candidates": 218,
+          "shrineCandidates": 212,
+          "startsTried": 1,
+          "nodes": 5,
+          "preferredStart": 241,
+          "chosenStart": 241,
+          "thermalRegions": [
+            103,
+            154,
+            153
+          ],
+          "thermalStartConflict": false,
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "minDistance": 5,
+            "siteCount": 7
+          }
+        }
+      },
+      "habitatCheck": {
+        "seed": 230913,
+        "species": 143,
+        "groups": 3000,
+        "cropFirst": 28,
+        "totalGroups": 3028,
+        "thermalCells": 10,
+        "thermalComponents": [
+          5,
+          5
+        ],
+        "stream": 0,
+        "rangeChanges": [
+          29,
+          80,
+          121,
+          190,
+          238,
+          287
+        ],
+        "missing": [],
+        "skills": {
+          "Bergbau": 600,
+          "Pflanzenkunde": 600,
+          "Angeln": 600,
+          "Graben": 600,
+          "Insektenfang": 600
+        },
+        "dungeonPending": false
+      },
+      "resourceCount": 3028,
+      "resourceCollected": 3028,
+      "activeSpecies": 171,
+      "cropUnlocked": 28,
+      "blockers": 18,
+      "blockersOpened": 18,
+      "temples": 5,
+      "templesVisited": 5,
+      "shrineReached": true,
+      "dungeonExclusive": [],
+      "resourceDistanceKm": 788.8466406249385,
+      "totalDistanceKm": 804.2970499999384,
+      "status": "3028/3028 Vorkommen gesammelt · 788.85 km · 0 nicht verifiziert/erreichbar · 0 fehlende Arten · 18/18 Wegblocker geöffnet.  | Dungeon: kein exklusiver Fundort · 28/28 Nutzpflanzen freigeschaltet (Simulation) · Rastertest: Boot/Tauchen als Hin- und Rückweg zum Ufer, Boot vor Ort angenommen; keine 3D-Navigation.",
+      "buildPhase": "Aufbau abgeschlossen",
+      "siteNames": [
+        "Kochtempel",
+        "Monstertempel",
+        "Entdeckertempel",
+        "Uraltes Heiligtum",
+        "Gefährtentempel",
+        "Handwerkstempel"
+      ],
+      "coverage": {
+        "regions": 300,
+        "landRegions": 243,
+        "regionsWithoutReachableLand": [
+          21,
+          22,
+          23,
+          25,
+          26,
+          27,
+          29,
+          37,
+          44,
+          62,
+          63,
+          181,
+          187,
+          209,
+          210,
+          213,
+          222
+        ],
+        "anyReachable": 226,
+        "land": 104022,
+        "landReach": 99407,
+        "passable": 103510,
+        "reachable": 99407
+      }
+    }
+  ],
+  "scope": "Raster generation and collection, five temples, shrine entrance only; no book completion or Unity"
+}

@@ -2,11 +2,13 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const WB=vm.runInNewContext(fs.readFileSync('wegblocker.js','utf8').split('let wbState205=')[0]+'\nWB205');
 const d=JSON.parse(fs.readFileSync(process.argv[2])),{W,H,w,h,regions}=d,g={W,H,w,h,pass:Uint8Array.from(d.pass),heights:Float32Array.from(d.heights)};
 const start=regions.filter(r=>r.startStone),book=regions.filter(r=>r.bookSite);
-assert.equal(start.length,1);assert.equal(start[0].monsterRange,'1');assert.equal(book.length,7);
+assert.equal(start.length,1);assert.equal(start[0].monsterRange,'1');assert.equal(book.length,6);
 assert.equal(book.filter(r=>r.bookSite.dungeon).length,1);
-assert.deepEqual(book.map(r=>r.bookSite.name).sort(),['Entdeckertempel','Gefährtentempel','Handwerkstempel','Kochtempel','Monstertempel','Ressourcentempel','Uraltes Heiligtum'].sort());
+assert.deepEqual(book.find(r=>r.bookSite.dungeon).bookSite.requiredSeals.slice().sort(),['Siegel der Erkenntnis','Siegel der Tapferkeit','Siegel der Schöpfung','Siegel der Lebenskraft','Siegel der Verbundenheit'].sort());
+assert.equal(new Set(book.filter(r=>!r.bookSite.dungeon).map(r=>r.bookSite.seal)).size,5);
+assert.deepEqual(book.map(r=>r.bookSite.name).sort(),['Entdeckertempel','Gefährtentempel','Handwerkstempel','Kochtempel','Monstertempel','Uraltes Heiligtum'].sort());
 const sites=[...start.map(r=>[r,r.startStone,20]),...book.map(r=>[r,r.bookSite,r.bookSite.dungeon?50:30])];
-assert.equal(new Set(sites.map(([r])=>r.id)).size,8);
+assert.equal(new Set(sites.map(([r])=>r.id)).size,7);
 const idToI=new Map(regions.map((r,i)=>[r.id,i])),edges=regions.map(()=>[]);
 function edge(a,b){
  const overY=Math.min(a.y+a.h,b.y+b.h)>Math.max(a.y,b.y),overX=Math.min(a.x+a.w,b.x+b.w)>Math.max(a.x,b.x);
@@ -26,5 +28,5 @@ for(let i=0;i<sites.length;i++){const [r,p,size]=sites[i],b={x:p.x-size/2,y:p.y-
  for(let k=0;k<q.length;k++)for(const j of edges[q[k]])if(dist[j]<0){dist[j]=dist[q[k]]+1;q.push(j);}
  for(let j=i+1;j<sites.length;j++){const v=dist[idToI.get(sites[j][0].id)];assert.ok(v>=5);min=Math.min(v,min);pairs++;}
 }
-assert.equal(pairs,28);assert.equal(d.specialPlan.validation.minDistance,min);
+assert.equal(pairs,21);assert.equal(d.specialPlan.validation.minDistance,min);
 console.log(JSON.stringify({seed:d.seed,regions:regions.length,start:start[0].id,shrine:book.find(r=>r.bookSite.dungeon).id,sites:sites.length,requiredPairs:pairs,minTransitions:min,allInitiallyReachable:true,allFootprintsValid:true,plan:d.specialPlan}));

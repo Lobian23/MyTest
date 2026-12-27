@@ -116,6 +116,6 @@ function wbOpen205(b,e){if(!wbEl205('wbShow').checked)return;hideMapTip();wbSele
 function wbSetOpened205(opened){wbOpened205=new Set(opened);wbRender205();if(wbSelected205)wbOpen205(wbSelected205);}
 wbEl205('wbClose').onclick=wbClose205;
 wbEl205('wbShow').onchange=wbRender205;wbEl205('wbShowOpen').onchange=wbRender205;
-wbEl205('wbApply').onclick=()=>{if(!routeGrid205||routeGrid205.regions!==regions){wbEl205('wbStatus').textContent='Zuerst Welt generieren und bevölkern.';return;}clearRoute205();wbBuild205(routeGrid205);planTravel205(routeGrid205);};
+wbEl205('wbApply').onclick=()=>{if(!routeGrid205||routeGrid205.regions!==regions){wbEl205('wbStatus').textContent='Zuerst Welt generieren und bevölkern.';return;}clearRoute205();wbBuild205(routeGrid205);planTravel205(routeGrid205);planLearning206(routeGrid205);};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')wbClose205();});
 document.addEventListener('pointerdown',e=>{if(wbSelected205&&!wbEl205('wbTip').contains(e.target)&&!e.target.closest('[data-blocker-hit],#wbList,#collect205,#clearCollect205,#wbShowOpen'))wbClose205();},true);

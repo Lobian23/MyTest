@@ -1,8 +1,8 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),R=require('./recipe-validator.js');
 const native=JSON.parse(fs.readFileSync('index.html','utf8').match(/const resourceCatalog205=(\[.*?\]);/s)[1]);
-const actual=native.map(x=>({id:x.name,tier:x.tier,active:x.kind!=='Baum'}));
+const actual=native.map(x=>({id:x.name,tier:x.tier,active:true}));
 const empty=R.audit({resources:actual});
-assert.equal(actual.length,200);assert.equal(new Set(actual.map(x=>x.id)).size,200);assert.equal(empty.inactiveResources.length,29);assert.equal(empty.missingResources.length,200);assert.equal(empty.complete,false);assert.equal(empty.covered,0);
+assert.equal(actual.length,200);assert.equal(new Set(actual.map(x=>x.id)).size,200);assert.equal(empty.inactiveResources.length,0);assert.equal(empty.missingResources.length,200);assert.equal(empty.complete,false);assert.equal(empty.covered,0);
 const resources=[{id:'TEST_A',tier:2,active:true},{id:'TEST_B',tier:1,active:true}],materials=[{id:'TEST_C',tier:2},{id:'TEST_D',tier:1}];
 const craft={id:'TEST_H',book:'Handwerksbuch',minLevel:10,catalogVerified:true,ingredients:[{id:'TEST_A',qty:2}],output:{id:'TEST_C',qty:1},station:{type:'TEST_FORGE',tier:2},learningSource:'teacher'};
 const cook={id:'TEST_K',book:'Kochbuch',minLevel:1,catalogVerified:true,ingredients:[{id:'TEST_B',qty:1}],output:{id:'TEST_D',qty:1},station:{type:'TEST_COOK',tier:1},learningSource:'known'};
@@ -26,4 +26,4 @@ assert.equal(R.attempt({...s,stock:{TEST_A:1}},craft,opts).status,'blocked');
 assert.equal(R.attempt(s,craft,{...opts,station:{type:'TEST_FORGE',tier:1,verified:true}}).status,'blocked');
 assert.equal(R.attempt(s,craft,{...opts,station:{type:'WRONG',tier:3,verified:true}}).status,'blocked');
 assert.equal(R.attempt({...s,checks:['TEST_H']},craft,opts).firstOwnSuccess,false);
-console.log('Rezeptprüfung: alle Assertions bestanden; 200 Hauptressourcen, 171 aktiv, 29 deaktiviert; reale Rezeptkataloge fehlen (0/200 + 0/200).');
+console.log('Rezeptprüfung: alle Assertions bestanden; 200 Hauptressourcen, 200 im Testkatalog aktiv, einschließlich 29 Holzarten; reale Rezeptkataloge fehlen (0/200 + 0/200).');

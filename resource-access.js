@@ -43,6 +43,15 @@ const RA205=(()=>{
    if(!((p.lake&&lakeLike)||(p.river&&riverLike)))return false;
    return !p.ids.length||nearIds;
   }
+  // Wood is collected only from lying logs at compatible dry raster locations.
+  // Biome qualifiers below implement the explicit palm/weeping-tree habitat restrictions;
+  // local climate/soil, true tree population and 3D log placement remain unverified.
+  if(a.kind==='Baum'){
+   if(water||!g.pass[i])return false;
+   if(a.name==='Palme')return b===15||b===6&&coast;
+   if(a.name==='Weide')return b===10||[4,5,6,9].includes(b)&&shore;
+   return p.ids.includes(b);
+  }
   if(p.dive)return b===0&&coast;
   if(water)return false;
   if(p.lakeBank)return !!(p.bits&(1<<b))||!!g.access.freshShore[i];

@@ -13,7 +13,7 @@ const DR205=(()=>{
  function plan(g,wild,pools,pois,rand){
   // Resource profile must actually be compatible with the surveyed region.
   // Limit this prototype to dry-land materials; no invented underwater chamber.
-  const options=wild.filter(a=>a.tier>=3&&a.kind!=='Fisch'&&!a.habitat.includes('unter Wasser')&&pools.get(a.name)?.length);
+  const options=wild.filter(a=>a.tier>=3&&a.kind!=='Fisch'&&a.kind!=='Baum'&&!a.habitat.includes('unter Wasser')&&pools.get(a.name)?.length);
   const rotate=(arr)=>{const start=Math.floor(rand()*arr.length);return [...arr.slice(start),...arr.slice(0,start)];};
   for(const a of rotate(options)){
    for(const e of rotate(pools.get(a.name))){

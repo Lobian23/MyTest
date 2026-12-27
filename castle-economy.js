@@ -1,4 +1,4 @@
-/* Unmapped – Burgwirtschaft 0.2. Unverbindliche Simulationsparameter. */
+/* Unmapped – Burgwirtschaft 0.3. Unverbindliche Simulationsparameter. */
 (function(factory){const api=factory(typeof module==='object'?require('./castle-recipes.js'):globalThis.CastleRecipes);if(typeof module==='object')module.exports=api;else globalThis.CastleEconomy=api;})(function(recipes){
 'use strict';
 const people=[
@@ -24,13 +24,15 @@ const people=[
 ['G20','Tessa Sternpfad','Magierin','magie','Arkanes Studierzimmer','Magierturm','Anomalie erkunden','Magische Unterstützung'],
 ['G21','Jorek Windmaß','Talentlehrer','talent','Lehrraum Talente','Übungshof','Prüfung bestehen','Talent-Neuverteilung'],
 ['G22','Anwen Ruhestein','Wertetrainerin','werte','Lehrraum Werte','Kloster','Vertrauen erwerben','Werte-Neuverteilung'],
-['G23','Neris Vorratswacht','Lagermeisterin','lager','Zentrallager','Siedlungslager','Fehlende Lieferung nachvollziehen','Lagerorganisation und Warenfluss']
+['G23','Neris Vorratswacht','Lagermeisterin','lager','Zentrallager','Siedlungslager','Fehlende Lieferung nachvollziehen','Lagerorganisation und Warenfluss'],
+['G24','Elvar Münzgrund','Kämmerer','bank','Kämmerei','Kontor einer Stadt','Kassenbuch wiederbeschaffen','Festungskasse und Goldtransfer']
 ].map(([id,name,role,job,room,where,recruit,identity])=>({id,name,role,job,room,where,recruit,identity}));
 const fac=(id,name,job,zone,gold,materials,time,tiered=false)=>({id,name,job,zone,gold,materials,time,tiered});
 const stations=[
 fac('lager','Zentrallager','lager','logistik',80,{Birke:4,Granit:4},2,true),
 fac('bau','Bauhof','bau','logistik',40,{Birke:2,Granit:2},2),
 fac('handel','Handelskontor','handel','logistik',60,{Birke:2,Granit:2},2),
+fac('bank','Kämmerei','bank','logistik',35,{Birke:1,Granit:1},2),
 fac('holz','Holzwerkstatt','holz','handwerk',40,{Birke:3,Granit:1},2,true),
 fac('stein','Stein-/Schmuckwerkstatt','stein','handwerk',40,{Birke:1,Granit:3},2,true),
 fac('ofen','Schmelzofen','ofen','handwerk',50,{Granit:4,Lehm:2},3,true),
@@ -109,7 +111,10 @@ function create(seed=230911,{dependencies=true}={}){
  function recruit(id){if(!people.some(p=>p.id===id)||s.recruited.includes(id))return rej('Ungültiger Gefährte');s.recruited.push(id);note(people.find(p=>p.id===id).name+' rekrutiert (Testbegegnung).');return ok();}
  function freeRoom(id){if(!s.owned||!(id in roomCosts))return rej('Kein freikaufbarer Raum');if(unlockedRoom(id))return rej('Raum bereits freigekauft');if(s.dependencies&&(roomDeps[id]||[]).some(x=>!unlockedRoom(x)))return rej('Raumabhängigkeit fehlt: '+roomDeps[id].join(', '));if(s.gold<roomCosts[id])return rej('Nicht genug Festungsgold');s.gold-=roomCosts[id];s.stats.roomGold+=roomCosts[id];s.roomsUnlocked.push(id);record('Raumfreikauf '+id,{},-roomCosts[id]);note('Raum freigekauft: '+s.plan.rooms.find(r=>r.id===id).name);return ok();}
  function station(id,on=true){if(!s.owned||!s.recruited.includes(id))return rej('Nicht verfügbar');if(on&&!housed(id))return rej('Wohn- oder Funktionsraum noch unbenutzt');if(s.builds.length)return rej('Kein Wechsel während Bauzeit');if(!on&&(s.jobs.some(j=>j.worker===id)||s.plots.some(p=>p.worker===id)||s.trade.length&&people.find(p=>p.id===id).job==='handel'))return rej('Laufende Arbeitsaufträge');if(on&&!s.stationed.includes(id))s.stationed.push(id);if(!on)s.stationed=s.stationed.filter(x=>x!==id);return ok();}
- function moveGold(n){if(!s.owned||!Number.isInteger(n)||s.personalGold<n||s.gold< -n)return rej('Gold nicht verfügbar');s.personalGold-=n;s.gold+=n;return ok();}
+ function moveGold(n,inCastle=true){if(!s.owned||!inCastle||!Number.isSafeInteger(n)||n<=0||s.personalGold<n)return rej('Einzahlung nicht möglich; Entnahme separat');s.personalGold-=n;s.gold+=n;note('Festungskasse: '+n+' G eingezahlt.');return ok();}
+ function withdraw(n,route){if(!s.owned||!Number.isSafeInteger(n)||n<=0||s.gold<n)return rej('Kein verfügbarer Betrag');s.gold-=n;s.personalGold+=n;note(route+': '+n+' G ins Spielerinventar.');return ok();}
+ function pickupGold(n,atTreasury=false){if(!atTreasury)return rej('Gold persönlich bei der Festungskasse abholen');return withdraw(n,'Persönliche Abholung an Festungskasse');}
+ function bankTransfer(n,inCastle=true){if(!inCastle)return rej('Ferntransfer außerhalb der Burg im Prototyp noch nicht festgelegt');if(!staffed('bank'))return rej('Stationierter Kämmerer und aktive Kämmerei erforderlich');return withdraw(n,'Direkter Kämmerertransfer');}
  function transfer(items){if(!s.owned||!active('lager')||!Object.values(items).every(n=>Number.isInteger(n)&&n>=0)||!enough(s.personal,items)||!fits(count(items)))return rej('Transfer unmöglich');merge(s.personal,items,-1);deposit(items,'Einlagerung');return ok();}
  function upgrade(id){const f=byId[id];if(!s.owned||!f)return rej('Kein Besitz/Platz');if(!unlockedRoom(id))return rej('Raum zuerst mit Festungsgold freikaufen');let l=s.levels[id];if(l&&( !f.tiered||l>=3))return rej('Maximalausbau');if(s.builds.some(b=>b.id===id)||s.builds.length>=1+workers('bau'))return rej('Bauplätze belegt (keine Warteschlange)');if(f.job&&!workers(f.job))return rej('Passender stationierter Spezialist fehlt');// Vor dem Lager: mitgeführte Mittel, danach gemeinsame Wirtschaft.
  const cost=l?{Birkenfurnier:2*l,Granitplatte:2*l}:f.materials,gold=f.gold*(l+1);
@@ -151,7 +156,7 @@ function create(seed=230911,{dependencies=true}={}){
  if(t.mode==='fixed'&&t.n===0)s.trade.splice(s.trade.indexOf(t),1);break;}
  }return s;}
  function claimPersonal(worker,items){if(!s.personalResults[worker]||!Object.values(items).every(n=>Number.isInteger(n)&&n>=0)||!enough(s.personalResults[worker],items))return rej('Keine Arbeitsergebnisse');merge(s.personalResults[worker],items,-1);merge(s.personal,items);record('Spieler holt bei '+worker,items);return ok();}
- return {s,capacity,used,workers,active,staffed,unlockedRoom,housed,home,jobRoom,freeRoom,defeat,throne,recruit,station,moveGold,transfer,upgrade,firstHarvest,discoverMerchant,personalBuy,personalSell,givePersonal,giveFarmerSeed,manualBeforeWarehouse,orderTrade,orderRecipe,cancel,sow,tick,claimPersonal};
+ return {s,capacity,used,workers,active,staffed,unlockedRoom,housed,home,jobRoom,freeRoom,defeat,throne,recruit,station,moveGold,pickupGold,bankTransfer,transfer,upgrade,firstHarvest,discoverMerchant,personalBuy,personalSell,givePersonal,giveFarmerSeed,manualBeforeWarehouse,orderTrade,orderRecipe,cancel,sow,tick,claimPersonal};
 }
 function requireOK(r){if(!r.ok)throw Error(r.reason);}
 function settle(a,prop,max=600){let n=0;while(a.s[prop].length&&n++<max)a.tick();if(a.s[prop].length)throw Error('Aufträge blockiert: '+prop);}
@@ -180,7 +185,7 @@ function complete(a){const s=a.s;if(s.phase!=='warehouse')throw Error('Zuerst La
  requireOK(a.upgrade('lager'));settle(a,'builds');
  for(const item of ['Birke','Granit'])requireOK(a.orderTrade('buy',item,6));settle(a,'trade');
  // Erst jetzt nach und nach weitere Räume freikaufen und passende Gefährten aufnehmen.
- const later=['werk','farbe','alchemie','web','schmied','feld','garten','magpfl','küche','rat','seele','ruf','magie','talent','werte','training','truhe'];
+ const later=['werk','farbe','alchemie','web','schmied','feld','garten','magpfl','küche','rat','seele','ruf','magie','talent','werte','training','truhe','bank'];
  for(const id of later){const f=byId[id];if(f.job){settle(a,'builds');for(const p of people.filter(p=>p.job===f.job))arrive(a,p.id);}buildBatch(a,[id]);}
  for(let i=0;i<10;i++)unlock(a,'quartier'+i);
  for(const c of Object.keys(crops))requireOK(a.firstHarvest(c));requireOK(a.transfer({...s.personal}));s.phase='built';return s;}

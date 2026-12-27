@@ -1,0 +1,522 @@
+{
+  "version": "v205.24",
+  "tested": "2026-12-27",
+  "rows": [
+    {
+      "seed": 230911,
+      "regions": 200,
+      "actualGateCount": 12,
+      "targetGateCount": 12,
+      "activeSpecies": 171,
+      "resources": 2028,
+      "resourcesCollected": 2028,
+      "opened": 12,
+      "temples": 5,
+      "shrine": true,
+      "cropUnlocked": 28,
+      "travel": {
+        "seed": 230911,
+        "source": {
+          "id": "BOOT-001",
+          "boatId": "RUDERBOOT-001",
+          "mode": "Fund (Prototyp)",
+          "tier": 1,
+          "cell": 133613,
+          "region": 146,
+          "x": 1616.4416666666666,
+          "y": 2594.9817708333335,
+          "mooring": "ANL-001"
+        },
+        "moorings": 5,
+        "boatFish": 363,
+        "allOtherGatesOpenBoatChecks": 12,
+        "climbRisk": 12,
+        "climbTargets": 6,
+        "climbSlopeCandidates": 3,
+        "potentialLand": 103645,
+        "totalDry": 103646
+      },
+      "siteCheck": {
+        "seed": 230911,
+        "regions": 200,
+        "start": 146,
+        "shrine": 120,
+        "sites": 7,
+        "requiredPairs": 21,
+        "minTransitions": 5,
+        "allInitiallyReachable": true,
+        "allFootprintsValid": true,
+        "plan": {
+          "status": "ok",
+          "candidates": 154,
+          "shrineCandidates": 149,
+          "startsTried": 1,
+          "nodes": 6,
+          "preferredStart": 146,
+          "chosenStart": 146,
+          "thermalRegions": [
+            53,
+            83
+          ],
+          "thermalStartConflict": false,
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "minDistance": 5,
+            "siteCount": 7
+          }
+        }
+      },
+      "habitatCheck": {
+        "seed": 230911,
+        "species": 143,
+        "groups": 2000,
+        "cropFirst": 28,
+        "totalGroups": 2028,
+        "thermalCells": 10,
+        "thermalComponents": [
+          5,
+          5
+        ],
+        "stream": 0,
+        "rangeChanges": [
+          12,
+          20,
+          28,
+          53,
+          112,
+          120,
+          133
+        ],
+        "missing": [],
+        "skills": {
+          "Bergbau": 400,
+          "Pflanzenkunde": 400,
+          "Angeln": 400,
+          "Graben": 400,
+          "Insektenfang": 400
+        },
+        "dungeonPending": false
+      },
+      "resourceDistanceKm": 789.8422708332482,
+      "totalDistanceKm": 800.0445468749148,
+      "status": "2028/2028 Vorkommen gesammelt · 789.84 km · 0 nicht verifiziert/erreichbar · 0 fehlende Arten · 12/12 Wegblocker geöffnet.  | Dungeon: kein exklusiver Fundort · 28/28 Nutzpflanzen freigeschaltet (Simulation) · Bootsquelle: gefunden · Rückruf nur an geplanten Anlegestellen; Kletter-/Tauchgeometrie und echte Schiffbarkeit offen.",
+      "travelStatus": "Ruderboot-Fund BOOT-001 · Region 146 · 5/5 natürliche Anlegestellen geplant · 363 Bootangelvorkommen · Bootslogik im Raster geprüft · 0/12 mögliche Bootsumgehungen · 12/12 mögliche Kletterumgehungen (obere Schranke) · 6 Klettervorkommen: 3D-Zugang offen. Keine vollständige Fortbewegungsfreigabe.",
+      "dungeon": []
+    },
+    {
+      "seed": 239616,
+      "regions": 200,
+      "actualGateCount": 12,
+      "targetGateCount": 12,
+      "activeSpecies": 171,
+      "resources": 2028,
+      "resourcesCollected": 2028,
+      "opened": 12,
+      "temples": 5,
+      "shrine": true,
+      "cropUnlocked": 28,
+      "travel": {
+        "seed": 239616,
+        "source": {
+          "id": "BOOT-001",
+          "boatId": "RUDERBOOT-001",
+          "mode": "Fund (Prototyp)",
+          "tier": 1,
+          "cell": 105277,
+          "region": 192,
+          "x": 1467.375,
+          "y": 2045.2369791666667,
+          "mooring": "ANL-001"
+        },
+        "moorings": 6,
+        "boatFish": 354,
+        "allOtherGatesOpenBoatChecks": 12,
+        "climbRisk": 12,
+        "climbTargets": 7,
+        "climbSlopeCandidates": 5,
+        "potentialLand": 106333,
+        "totalDry": 106333
+      },
+      "siteCheck": {
+        "seed": 239616,
+        "regions": 200,
+        "start": 192,
+        "shrine": 30,
+        "sites": 7,
+        "requiredPairs": 21,
+        "minTransitions": 5,
+        "allInitiallyReachable": true,
+        "allFootprintsValid": true,
+        "plan": {
+          "status": "ok",
+          "candidates": 153,
+          "shrineCandidates": 144,
+          "startsTried": 1,
+          "nodes": 9,
+          "preferredStart": 192,
+          "chosenStart": 192,
+          "thermalRegions": [
+            20,
+            148
+          ],
+          "thermalStartConflict": false,
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "minDistance": 5,
+            "siteCount": 7
+          }
+        }
+      },
+      "habitatCheck": {
+        "seed": 239616,
+        "species": 143,
+        "groups": 2000,
+        "cropFirst": 28,
+        "totalGroups": 2028,
+        "thermalCells": 10,
+        "thermalComponents": [
+          5,
+          5
+        ],
+        "stream": 1,
+        "rangeChanges": [
+          14,
+          16,
+          41,
+          105,
+          141,
+          180
+        ],
+        "missing": [],
+        "skills": {
+          "Graben": 400,
+          "Bergbau": 400,
+          "Pflanzenkunde": 400,
+          "Angeln": 400,
+          "Insektenfang": 400
+        },
+        "dungeonPending": false
+      },
+      "resourceDistanceKm": 775.2227916665164,
+      "totalDistanceKm": 788.5277874998498,
+      "status": "2028/2028 Vorkommen gesammelt · 775.22 km · 0 nicht verifiziert/erreichbar · 0 fehlende Arten · 12/12 Wegblocker geöffnet.  | Dungeon: logische Kammer erreicht · 28/28 Nutzpflanzen freigeschaltet (Simulation) · Bootsquelle: gefunden · Rückruf nur an geplanten Anlegestellen; Kletter-/Tauchgeometrie und echte Schiffbarkeit offen.",
+      "travelStatus": "Ruderboot-Fund BOOT-001 · Region 192 · 6/6 natürliche Anlegestellen geplant · 354 Bootangelvorkommen · Bootslogik im Raster geprüft · 0/12 mögliche Bootsumgehungen · 12/12 mögliche Kletterumgehungen (obere Schranke) · 7 Klettervorkommen: 3D-Zugang offen. Keine vollständige Fortbewegungsfreigabe.",
+      "dungeon": [
+        {
+          "name": "Versteinertes Holz",
+          "tier": 6,
+          "region": 78
+        }
+      ]
+    },
+    {
+      "seed": 239620,
+      "regions": 250,
+      "actualGateCount": 13,
+      "targetGateCount": 15,
+      "activeSpecies": 171,
+      "resources": 2528,
+      "resourcesCollected": 2528,
+      "opened": 13,
+      "temples": 5,
+      "shrine": true,
+      "cropUnlocked": 28,
+      "travel": {
+        "seed": 239620,
+        "source": {
+          "id": "BOOT-001",
+          "boatId": "RUDERBOOT-001",
+          "mode": "Fund (Prototyp)",
+          "tier": 2,
+          "cell": 170896,
+          "region": 207,
+          "x": 171.875,
+          "y": 3713.5416666666665,
+          "mooring": "ANL-002"
+        },
+        "moorings": 5,
+        "boatFish": 448,
+        "allOtherGatesOpenBoatChecks": 13,
+        "climbRisk": 13,
+        "climbTargets": 12,
+        "climbSlopeCandidates": 4,
+        "potentialLand": 106472,
+        "totalDry": 106472
+      },
+      "siteCheck": {
+        "seed": 239620,
+        "regions": 250,
+        "start": 216,
+        "shrine": 20,
+        "sites": 7,
+        "requiredPairs": 21,
+        "minTransitions": 5,
+        "allInitiallyReachable": true,
+        "allFootprintsValid": true,
+        "plan": {
+          "status": "ok",
+          "candidates": 189,
+          "shrineCandidates": 183,
+          "startsTried": 1,
+          "nodes": 5,
+          "preferredStart": 216,
+          "chosenStart": 216,
+          "thermalRegions": [
+            146
+          ],
+          "thermalStartConflict": false,
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "minDistance": 5,
+            "siteCount": 7
+          }
+        }
+      },
+      "habitatCheck": {
+        "seed": 239620,
+        "species": 143,
+        "groups": 2500,
+        "cropFirst": 28,
+        "totalGroups": 2528,
+        "thermalCells": 5,
+        "thermalComponents": [
+          5
+        ],
+        "stream": 1,
+        "rangeChanges": [
+          13,
+          19,
+          22,
+          85,
+          145,
+          146
+        ],
+        "missing": [],
+        "skills": {
+          "Graben": 500,
+          "Bergbau": 500,
+          "Pflanzenkunde": 500,
+          "Angeln": 500,
+          "Insektenfang": 500
+        },
+        "dungeonPending": false
+      },
+      "resourceDistanceKm": 855.5729166669065,
+      "totalDistanceKm": 872.2708333335731,
+      "status": "2528/2528 Vorkommen gesammelt · 855.57 km · 0 nicht verifiziert/erreichbar · 0 fehlende Arten · 13/13 Wegblocker geöffnet.  | Dungeon: logische Kammer erreicht · 28/28 Nutzpflanzen freigeschaltet (Simulation) · Bootsquelle: gefunden · Rückruf nur an geplanten Anlegestellen; Kletter-/Tauchgeometrie und echte Schiffbarkeit offen.",
+      "travelStatus": "Ruderboot-Fund BOOT-001 · Region 207 · 5/5 natürliche Anlegestellen geplant · 448 Bootangelvorkommen · Bootslogik im Raster geprüft · 0/13 mögliche Bootsumgehungen · 13/13 mögliche Kletterumgehungen (obere Schranke) · 12 Klettervorkommen: 3D-Zugang offen. Keine vollständige Fortbewegungsfreigabe.",
+      "dungeon": [
+        {
+          "name": "Versteinerte Drachenschuppen",
+          "tier": 9,
+          "region": 89
+        }
+      ]
+    },
+    {
+      "seed": 230912,
+      "regions": 200,
+      "actualGateCount": 11,
+      "targetGateCount": 12,
+      "activeSpecies": 171,
+      "resources": 2028,
+      "resourcesCollected": 2028,
+      "opened": 11,
+      "temples": 5,
+      "shrine": true,
+      "cropUnlocked": 28,
+      "travel": {
+        "seed": 230912,
+        "source": {
+          "id": "BOOT-001",
+          "boatId": "RUDERBOOT-001",
+          "mode": "Fund (Prototyp)",
+          "tier": 1,
+          "cell": 118110,
+          "region": 164,
+          "x": 284.15833333333336,
+          "y": 2296.8151041666665,
+          "mooring": "ANL-001"
+        },
+        "moorings": 4,
+        "boatFish": 374,
+        "allOtherGatesOpenBoatChecks": 11,
+        "climbRisk": 11,
+        "climbTargets": 6,
+        "climbSlopeCandidates": 3,
+        "potentialLand": 110500,
+        "totalDry": 110501
+      },
+      "siteCheck": {
+        "seed": 230912,
+        "regions": 200,
+        "start": 164,
+        "shrine": 12,
+        "sites": 7,
+        "requiredPairs": 21,
+        "minTransitions": 5,
+        "allInitiallyReachable": true,
+        "allFootprintsValid": true,
+        "plan": {
+          "status": "ok",
+          "candidates": 129,
+          "shrineCandidates": 124,
+          "startsTried": 3,
+          "nodes": 200,
+          "preferredStart": 161,
+          "chosenStart": 164,
+          "thermalRegions": [
+            50
+          ],
+          "thermalStartConflict": false,
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "minDistance": 5,
+            "siteCount": 7
+          }
+        }
+      },
+      "habitatCheck": {
+        "seed": 230912,
+        "species": 143,
+        "groups": 2000,
+        "cropFirst": 28,
+        "totalGroups": 2028,
+        "thermalCells": 5,
+        "thermalComponents": [
+          5
+        ],
+        "stream": 1,
+        "rangeChanges": [
+          2,
+          3,
+          8,
+          40,
+          195,
+          196
+        ],
+        "missing": [],
+        "skills": {
+          "Bergbau": 400,
+          "Pflanzenkunde": 400,
+          "Angeln": 400,
+          "Graben": 400,
+          "Insektenfang": 400
+        },
+        "dungeonPending": false
+      },
+      "resourceDistanceKm": 644.2195489583926,
+      "totalDistanceKm": 656.6112218750592,
+      "status": "2028/2028 Vorkommen gesammelt · 644.22 km · 0 nicht verifiziert/erreichbar · 0 fehlende Arten · 11/11 Wegblocker geöffnet.  | Dungeon: kein exklusiver Fundort · 28/28 Nutzpflanzen freigeschaltet (Simulation) · Bootsquelle: gefunden · Rückruf nur an geplanten Anlegestellen; Kletter-/Tauchgeometrie und echte Schiffbarkeit offen.",
+      "travelStatus": "Ruderboot-Fund BOOT-001 · Region 164 · 4/4 natürliche Anlegestellen geplant · 374 Bootangelvorkommen · Bootslogik im Raster geprüft · 0/11 mögliche Bootsumgehungen · 11/11 mögliche Kletterumgehungen (obere Schranke) · 6 Klettervorkommen: 3D-Zugang offen. Keine vollständige Fortbewegungsfreigabe.",
+      "dungeon": []
+    },
+    {
+      "seed": 230913,
+      "regions": 300,
+      "actualGateCount": 18,
+      "targetGateCount": 18,
+      "activeSpecies": 171,
+      "resources": 3028,
+      "resourcesCollected": 3028,
+      "opened": 18,
+      "temples": 5,
+      "shrine": true,
+      "cropUnlocked": 28,
+      "travel": {
+        "seed": 230913,
+        "source": {
+          "id": "BOOT-001",
+          "boatId": "RUDERBOOT-001",
+          "mode": "Fund (Prototyp)",
+          "tier": 1,
+          "cell": 176266,
+          "region": 245,
+          "x": 1215.209375,
+          "y": 4193.7109375,
+          "mooring": "ANL-020"
+        },
+        "moorings": 11,
+        "boatFish": 511,
+        "allOtherGatesOpenBoatChecks": 18,
+        "climbRisk": 18,
+        "climbTargets": 5,
+        "climbSlopeCandidates": 2,
+        "potentialLand": 103510,
+        "totalDry": 103510
+      },
+      "siteCheck": {
+        "seed": 230913,
+        "regions": 300,
+        "start": 241,
+        "shrine": 142,
+        "sites": 7,
+        "requiredPairs": 21,
+        "minTransitions": 5,
+        "allInitiallyReachable": true,
+        "allFootprintsValid": true,
+        "plan": {
+          "status": "ok",
+          "candidates": 218,
+          "shrineCandidates": 212,
+          "startsTried": 1,
+          "nodes": 5,
+          "preferredStart": 241,
+          "chosenStart": 241,
+          "thermalRegions": [
+            103,
+            154,
+            153
+          ],
+          "thermalStartConflict": false,
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "minDistance": 5,
+            "siteCount": 7
+          }
+        }
+      },
+      "habitatCheck": {
+        "seed": 230913,
+        "species": 143,
+        "groups": 3000,
+        "cropFirst": 28,
+        "totalGroups": 3028,
+        "thermalCells": 10,
+        "thermalComponents": [
+          5,
+          5
+        ],
+        "stream": 0,
+        "rangeChanges": [
+          29,
+          80,
+          121,
+          190,
+          238,
+          287
+        ],
+        "missing": [],
+        "skills": {
+          "Bergbau": 600,
+          "Pflanzenkunde": 600,
+          "Angeln": 600,
+          "Graben": 600,
+          "Insektenfang": 600
+        },
+        "dungeonPending": false
+      },
+      "resourceDistanceKm": 1031.0457447912556,
+      "totalDistanceKm": 1046.4961541662556,
+      "status": "3028/3028 Vorkommen gesammelt · 1031.05 km · 0 nicht verifiziert/erreichbar · 0 fehlende Arten · 18/18 Wegblocker geöffnet.  | Dungeon: kein exklusiver Fundort · 28/28 Nutzpflanzen freigeschaltet (Simulation) · Bootsquelle: gefunden · Rückruf nur an geplanten Anlegestellen; Kletter-/Tauchgeometrie und echte Schiffbarkeit offen.",
+      "travelStatus": "Ruderboot-Fund BOOT-001 · Region 245 · 11/11 natürliche Anlegestellen geplant · 511 Bootangelvorkommen · Bootslogik im Raster geprüft · 0/18 mögliche Bootsumgehungen · 18/18 mögliche Kletterumgehungen (obere Schranke) · 5 Klettervorkommen: 3D-Zugang offen. Keine vollständige Fortbewegungsfreigabe.",
+      "dungeon": []
+    }
+  ],
+  "scope": "Raster only: acquisition/recall, sea/lake connections, conservative water bypass exclusion; climbing is an upper-bound diagnostic, not validated; no full books or Unity"
+}

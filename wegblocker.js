@@ -12,13 +12,17 @@ const WB205 = (() => {
   while(head<tail){const i=q[head++];for(let k=0;k<4;k++){const j=neighbor(g,i,k);if(!seen[j]&&!closed.has(j)&&edge(g,i,j)){seen[j]=1;q[tail++]=j;}}}return {seen,q,count:tail};
  }
  // Iterativer Tarjan: nur echte Trennzellen des zusammenhängenden Startnetzes.
- function cuts(g,start){
+ function cuts(g,start,edgeFn=edge){
   const n=g.pass.length,tin=new Int32Array(n).fill(-1),low=new Int32Array(n),end=new Int32Array(n),parent=new Int32Array(n).fill(-1),next=new Uint8Array(n),order=new Int32Array(n),stack=[],parts=new Map();let count=0;
   if(!g.pass[start])return {tin,order,count,parts,parent};
   tin[start]=low[start]=count;order[count++]=start;stack.push(start);
-  while(stack.length){const i=stack[stack.length-1];if(next[i]<4){const j=neighbor(g,i,next[i]++);if(!edge(g,i,j))continue;if(tin[j]<0){parent[j]=i;tin[j]=low[j]=count;order[count++]=j;stack.push(j);}else if(j!==parent[i])low[i]=Math.min(low[i],tin[j]);}else{stack.pop();end[i]=count;const p=parent[i];if(p>=0){low[p]=Math.min(low[p],low[i]);if(p!==start&&low[i]>=tin[p]){if(!parts.has(p))parts.set(p,[]);parts.get(p).push([tin[i],end[i]]);}}}}
+  while(stack.length){const i=stack[stack.length-1];if(next[i]<4){const j=neighbor(g,i,next[i]++);if(!edgeFn(g,i,j))continue;if(tin[j]<0){parent[j]=i;tin[j]=low[j]=count;order[count++]=j;stack.push(j);}else if(j!==parent[i])low[i]=Math.min(low[i],tin[j]);}else{stack.pop();end[i]=count;const p=parent[i];if(p>=0){low[p]=Math.min(low[p],low[i]);if(p!==start&&low[i]>=tin[p]){if(!parts.has(p))parts.set(p,[]);parts.get(p).push([tin[i],end[i]]);}}}}
   return {tin,order,count,parts,parent};
  }
+ // Conservative boat envelope: every connected sea/lake cell and adjacent dry bank.
+ // Physical depth and shore collisions are not assumed validated. Rivers are not boat paths.
+ const shipCell=(g,i)=>!!g.water?.[i]&&(g.biome[i]===0||g.biome[i]===1||!!g.lake?.[i]);
+ function boatEdge(g,i,j){const a=!!g.pass[i],b=!!g.pass[j],wa=shipCell(g,i),wb=shipCell(g,j);return a&&b&&edge(g,i,j)||a&&wb||wa&&b||wa&&wb&&(g.biome[i]===0)===(g.biome[j]===0);}
  // Begrenzter gewichteter Dijkstra, mit tatsächlicher horizontaler/vertikaler Meterlänge.
  function near(g,start,limit){const dist=new Map([[start,0]]),heap=[[0,start]];const push=v=>{let i=heap.length;heap.push(v);while(i){const p=(i-1)>>1;if(heap[p][0]<=v[0])break;heap[i]=heap[p];i=p;}heap[i]=v;};const pop=()=>{const v=heap[0],last=heap.pop();if(heap.length){let i=0;while(i*2+1<heap.length){let j=i*2+1;if(j+1<heap.length&&heap[j+1][0]<heap[j][0])j++;if(heap[j][0]>=last[0])break;heap[i]=heap[j];i=j;}heap[i]=last;}return v;};while(heap.length){const [d,i]=pop();if(d!==dist.get(i))continue;for(let k=0;k<4;k++){const j=neighbor(g,i,k),nd=d+(k<2?g.W/g.w:g.H/g.h);if(nd>=limit||!edge(g,i,j)||nd>=(dist.get(j)??Infinity))continue;dist.set(j,nd);push([nd,j]);}}return dist;}
  const make=(id,name,kind,icon,solution,steps,biomes=null)=>({id,name,kind,icon,solution,steps,biomes});
@@ -47,6 +51,9 @@ const WB205 = (() => {
  function build(g,seed,p,rng){
   const rand=rng((seed^0x7b20517)>>>0),pick=a=>a[Math.floor(rand()*a.length)],start=g.start,base=cuts(g,start),result={seed,params:p,start,blockers:[],baseline:base.count,closedCount:base.count,errors:[],candidates:0};
   if(!base.count){result.errors.push('Startpunkt nicht begehbar');return result;}
+  const boatCuts=g.water&&g.lake?cuts(g,start,boatEdge):null;
+  let boatRejected=0;
+  const boatSafe=(i,branches)=>{if(!boatCuts)return true;const alt=boatCuts.parts.get(i);if(!alt)return false;for(const [a,b] of branches)for(let k=a;k<b;k++){const t=boatCuts.tin[base.order[k]];if(!alt.some(([lo,hi])=>lo<=t&&t<hi))return false;}return true;};
   const n=g.pass.length,regionOf=new Int32Array(n),regionById=new Map(g.regions.map(r=>[r.id,r])),reserved=new Uint8Array(n),marked=new Uint8Array(n),groupsByTier=Array.from({length:11},()=>new Int32Array(base.count+1));
   for(const r of g.regions){const x0=Math.max(0,Math.ceil(r.x*g.w/g.W-.5)),x1=Math.min(g.w,Math.ceil((r.x+r.w)*g.w/g.W-.5)),y0=Math.max(0,Math.ceil(r.y*g.h/g.H-.5)),y1=Math.min(g.h,Math.ceil((r.y+r.h)*g.h/g.H-.5));for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++)regionOf[y*g.w+x]=r.id;}
   for(const site of g.sites){const x0=clamp(Math.floor(site.x*g.w/g.W),0,g.w-1),x1=clamp(Math.floor((site.x+site.w)*g.w/g.W),0,g.w-1),y0=clamp(Math.floor(site.y*g.h/g.H),0,g.h-1),y1=clamp(Math.floor((site.y+site.h)*g.h/g.H),0,g.h-1);for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)reserved[y*g.w+x]=1;const i=cell(g,site.x+site.w/2,site.y+site.h/2);if(!site.special)marked[i]=1;}
@@ -55,9 +62,9 @@ const WB205 = (() => {
   for(const a of g.groups){if(a.dungeon||a.prototypeHabitat||a.tier<1||a.tier>10)continue;const t=base.tin[(Number.isInteger(a.accessCell)?a.accessCell:cell(g,a.x,a.y))];if(t>=0)groupsByTier[a.tier][t+1]+=a.count;}
   for(let i=0;i<base.count;i++){poiPrefix[i+1]=marked[base.order[i]];for(let t=1;t<=10;t++)groupsByTier[t][i+1]+=groupsByTier[t][i];poiPrefix[i+1]+=poiPrefix[i];specialPrefix[i+1]+=specialPrefix[i];}
   const sum=(arr,intervals)=>intervals.reduce((s,[a,b])=>s+arr[b]-arr[a],0),candidates=[];
-  for(const [i,branches] of base.parts){if(reserved[i])continue;const intervals=[[base.tin[i],base.tin[i]+1],...branches],area=branches.reduce((s,[a,b])=>s+b-a,0);if(area<6||sum(specialPrefix,intervals))continue;const counts=groupsByTier.slice(1).map(a=>sum(a,intervals)),quantity=counts.reduce((s,a)=>s+a,0),pois=sum(poiPrefix,intervals);if(!quantity&&!pois&&area<20)continue;const region=regionById.get(regionOf[i]),band=clamp(Math.floor((Number(region?.monsterRange?.split('–')[0])||1)/10)+1,1,10),earliest=counts.findIndex(a=>a>0)+1,tier=Math.min(band,earliest||10);const types=catalog.filter(t=>(!t.biomes||t.biomes.includes(g.biome[i]))&&p.weights[t.kind]>0);if(!types.length)continue;candidates.push({i,intervals,area,quantity,pois,tier,types,region:region?.id,score:rand()*(1+Math.log1p(quantity)+Math.log1p(pois)+Math.log1p(area)/3)});}
-  candidates.sort((a,b)=>b.score-a.score||a.i-b.i);result.candidates=candidates.length;
-  const target=Math.min(60,Math.round(g.regions.length*p.density/100)),chosen=[],excluded=new Set(),usedRegions=new Set();
+  for(const [i,branches] of base.parts){if(reserved[i])continue;const intervals=[[base.tin[i],base.tin[i]+1],...branches],area=branches.reduce((s,[a,b])=>s+b-a,0);if(area<6||sum(specialPrefix,intervals))continue;const counts=groupsByTier.slice(1).map(a=>sum(a,intervals)),quantity=counts.reduce((s,a)=>s+a,0),pois=sum(poiPrefix,intervals);if(!quantity&&!pois&&area<20)continue;if(!boatSafe(i,branches)){boatRejected++;continue;}const region=regionById.get(regionOf[i]),band=clamp(Math.floor((Number(region?.monsterRange?.split('–')[0])||1)/10)+1,1,10),earliest=counts.findIndex(a=>a>0)+1,tier=Math.min(band,earliest||10);const types=catalog.filter(t=>(!t.biomes||t.biomes.includes(g.biome[i]))&&p.weights[t.kind]>0);if(!types.length)continue;candidates.push({i,intervals,area,quantity,pois,tier,types,region:region?.id,score:rand()*(1+Math.log1p(quantity)+Math.log1p(pois)+Math.log1p(area)/3)});}
+  candidates.sort((a,b)=>b.score-a.score||a.i-b.i);result.candidates=candidates.length;result.boatRejected=boatRejected;result.boatEnvelopeChecked=!!boatCuts;
+  const target=Math.min(60,Math.round(g.regions.length*p.density/100));result.target=target;const chosen=[],excluded=new Set(),usedRegions=new Set();
   const overlap=(a,b)=>a.intervals.some(([x,y])=>b.intervals.some(([u,v])=>x<v&&u<y));
   // Unabhängige Blocker, keine verschachtelten Redline-Zweige in dieser Version.
   for(const c of candidates){if(chosen.length>=target)break;if(excluded.has(c.i)||usedRegions.has(c.region)||chosen.some(a=>overlap(a,c)))continue;chosen.push(c);usedRegions.add(c.region);for(const i of near(g,c.i,p.distance).keys())excluded.add(i);}
@@ -85,7 +92,7 @@ const WB205 = (() => {
   for(let tier=1;tier<=10;tier++){const blocked=new Set(result.blockers.filter(b=>b.tier>tier||!b.valid).map(b=>b.cell)),seen=flood(g,start,blocked).seen;for(const a of g.groups){if(a.tier!==tier||a.dungeon||a.prototypeHabitat)continue;const i=(Number.isInteger(a.accessCell)?a.accessCell:cell(g,a.x,a.y));if(base.tin[i]>=0&&!seen[i])result.errors.push('Stufe '+tier+' · Region '+a.region+' · '+a.name+': durch Wegblocker vorzeitig gesperrt');}}
   return result;
  }
- return {colors,cell,point,neighbor,edge,flood,cuts,near,build,catalog};
+ return {colors,cell,point,neighbor,edge,boatEdge,shipCell,flood,cuts,near,build,catalog};
 })();
 
 let wbState205=null,wbSelected205=null,wbOpened205=new Set();
@@ -94,7 +101,7 @@ function wbParams205(){const number=(id,min,max)=>Math.max(min,Math.min(max,Numb
 function wbReset205(){wbClose205();wbState205=null;wbOpened205=new Set();svg.querySelector('#wbMarkers205')?.remove();wbEl205('wbStatus').textContent='Zuerst Welt generieren und bevölkern.';wbEl205('wbList').replaceChildren();}
 function wbBuild205(grid){wbReset205();const start=regions.find(r=>r.startStone)?.startStone;if(!start){wbEl205('wbStatus').textContent='Kein Startpunkt – Wegblocker nicht geprüft.';return;}grid.start=WB205.cell(grid,start.x,start.y);grid.sites=regions.flatMap(r=>regionSites(r).map(s=>s.special?{...s,x:s.x-(s.size||20)/2,y:s.y-(s.size||20)/2,w:s.size||20,h:s.size||20}:s)).filter(s=>Number.isFinite(s.w)&&Number.isFinite(s.h));
  const seed=grid.seed;
- wbState205=WB205.build(grid,seed,wbParams205(),rng);grid.blockers=wbState205.blockers;const a=wbState205;wbEl205('wbStatus').textContent=`Seed ${seed} · ${a.blockers.length} Wegblocker · ${a.candidates} geeignete Engstellen · ${a.baseline-a.closedCount} Rasterfelder zunächst gesperrt. ${a.errors.length?'PRÜFFEHLER: '+a.errors.join('; '):'Zusätzliche Raster-Sperren und Abhängigkeiten geprüft.'} ${a.blockers.length===0?'Keine geeignete Platzierung mit diesen Parametern. ':''} Bereits unzugängliches Gelände, Dungeons und 3D-Wege sind nicht validiert.`;wbRender205();}
+ wbState205=WB205.build(grid,seed,wbParams205(),rng);grid.blockers=wbState205.blockers;const a=wbState205;wbEl205('wbStatus').textContent=`Seed ${seed} · ${a.blockers.length} Wegblocker (Ziel ${a.target??a.blockers.length}) · ${a.candidates} geeignete Engstellen · ${a.boatRejected||0} wegen möglicher Bootsumgehung verworfen · ${a.baseline-a.closedCount} Rasterfelder zunächst gesperrt. ${a.errors.length?'PRÜFFEHLER: '+a.errors.join('; '):'Zusätzliche Raster-Sperren und Abhängigkeiten geprüft.'} ${a.blockers.length===0?'Keine geeignete Platzierung mit diesen Parametern. ':''} Bereits unzugängliches Gelände, Dungeons und 3D-Wege sind nicht validiert.`;wbRender205();}
 function wbSvg205(tag,attributes,parent){const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attributes))el.setAttribute(k,v);parent.appendChild(el);return el;}
 function wbRender205(){svg.querySelector('#wbMarkers205')?.remove();const list=wbEl205('wbList');list.replaceChildren();if(!wbState205||!wbEl205('wbShow').checked){wbClose205();return;}const layer=wbSvg205('g',{id:'wbMarkers205'},svg);const poi=svg.querySelector('#monsterLevels, #ordinaryPOIs, #settlementLayer');if(poi)svg.insertBefore(layer,poi);
  for(const b of wbState205.blockers){const open=wbOpened205.has(b.id);if(open&&!wbEl205('wbShowOpen').checked)continue;const color=open?'#77e4a5':WB205.colors.block,r=Math.max(16,W/190),group=wbSvg205('g',{'data-blocker-hit':b.id,tabindex:0,role:'button','aria-label':b.name+' '+b.id},layer);wbSvg205('circle',{cx:b.x,cy:b.y,r,fill:'#17242e',stroke:color,'stroke-width':2.5,'vector-effect':'non-scaling-stroke'},group);const label=wbSvg205('text',{x:b.x,y:b.y,'text-anchor':'middle','dominant-baseline':'central','font-size':r*1.35,fill:color,'pointer-events':'none'},group);label.textContent=b.icon;group.addEventListener('click',e=>{e.stopPropagation();wbOpen205(b,e);});group.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wbOpen205(b);}});
@@ -109,6 +116,6 @@ function wbOpen205(b,e){if(!wbEl205('wbShow').checked)return;hideMapTip();wbSele
 function wbSetOpened205(opened){wbOpened205=new Set(opened);wbRender205();if(wbSelected205)wbOpen205(wbSelected205);}
 wbEl205('wbClose').onclick=wbClose205;
 wbEl205('wbShow').onchange=wbRender205;wbEl205('wbShowOpen').onchange=wbRender205;
-wbEl205('wbApply').onclick=()=>{if(!routeGrid205||routeGrid205.regions!==regions){wbEl205('wbStatus').textContent='Zuerst Welt generieren und bevölkern.';return;}clearRoute205();wbBuild205(routeGrid205);};
+wbEl205('wbApply').onclick=()=>{if(!routeGrid205||routeGrid205.regions!==regions){wbEl205('wbStatus').textContent='Zuerst Welt generieren und bevölkern.';return;}clearRoute205();wbBuild205(routeGrid205);planTravel205(routeGrid205);};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')wbClose205();});
 document.addEventListener('pointerdown',e=>{if(wbSelected205&&!wbEl205('wbTip').contains(e.target)&&!e.target.closest('[data-blocker-hit],#wbList,#collect205,#clearCollect205,#wbShowOpen'))wbClose205();},true);

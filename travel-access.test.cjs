@@ -1,0 +1,12 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const {WB,TA}=vm.runInNewContext(fs.readFileSync('wegblocker.js','utf8').split('let wbState205=')[0]+'\n'+fs.readFileSync('travel-access.js','utf8')+'\n({WB:WB205,TA:TA205})');
+const w=8,h=6,n=w*h,g={w,h,W:800,H:600,start:3*w+1,pass:new Uint8Array(n),water:new Uint8Array(n),lake:new Uint8Array(n),biome:new Uint8Array(n).fill(12),heights:new Float32Array(n),access:{bands:new Uint8Array(n).fill(1),regionId:new Int32Array(n).fill(1)}};const l=(x,y)=>{const i=y*w+x;g.pass[i]=1;g.biome[i]=6;return i;},a=(x,y)=>{const i=y*w+x;g.water[i]=1;g.biome[i]=0;return i;};
+const start=l(1,3),gate=l(2,3),b=l(3,3),c=l(4,3);
+const s=a(1,2),t=a(2,2),stock=a(3,2),z=a(4,2);
+assert.equal(WB.flood(g,start,new Set([gate])).seen[b],0);
+assert.equal(TA.flood(g,new Set([gate]),true,false).seen[b],1);
+const groups=[{name:'Fisch',accessMode:'Bootangeln (Raster)',stockCell:stock,count:1,tier:1}];
+const p=TA.boatPlan(g,groups,[{cell:gate,tier:2,valid:true}]);assert.equal(p.errors.length,0);assert.equal(p.source.cell,start);assert.equal(p.moorings.length,1);assert.equal(groups[0].boatAccessCell,start);assert.equal(TA.excursion(p,groups[0]).at(0),start);assert.equal(TA.excursion(p,groups[0]).at(-1),stock);
+const q=TA.audit(g,groups,[{id:'W1',cell:gate,tier:2,valid:true}],[]);assert.equal(q.closedBoatBypasses,1);assert.equal(q.climbVerified,false);
+g.pass[start]=0;assert.ok(TA.boatPlan(g,groups,[{cell:gate,tier:2,valid:true}]).errors.length>0);
+console.log('PASS boat acquisition before earliest tier, single mooring, connected trip, bypass detection, blocked early source rejected');

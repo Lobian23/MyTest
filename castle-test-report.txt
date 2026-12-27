@@ -1,8 +1,11 @@
 PASS 100 seedbasierte Layouts, 100 feste Plätze und vollständige Erreichbarkeit
-PASS 22 eindeutige Entwurfsrollen; 400 Rezeptentwürfe mit Stationszuordnung
-PASS Thron erst nach Säuberung einschließlich Endgegner; Bau/Stellung gesperrt vor Besitz
-PASS Bau: 1 + Baumeister, kein Warteschlangeneintrag, keine Umbesetzung, kein Bau ohne Fachkraft
-PASS Vor Zentrallager: keine automatische Produktion; persönliche Einzelherstellung, persönliche Übergabe/Ernte
+PASS 23 eindeutige Entwurfsrollen; 400 Rezeptentwürfe mit Stationszuordnung
+PASS Thron erst nach Säuberung; Raumkauf und Stationierung nur danach
+PASS Raumfreikauf nur aus Festungskasse, Abhängigkeit optional, kein Bau ohne Fachkraft
+PASS Lagergefährte und freigekauftes Quartier sind Voraussetzung, Freikauf ist nicht Bau
+PASS Bau: 1 + Baumeister, kein Warteschlangeneintrag, keine Umbesetzung
+PASS Vor Zentrallager: unabhängige Gefährteninventare und kein automatischer Materialfluss
+PASS Stufenaufbau: Start mit fünf Gefährten, Altbestände bleiben bis persönlicher Abholung
 PASS Handelsregeln: Entdeckung, Saatfreischaltung, Budget, fester Bestand, kein Arbitrageprofit
 PASS Lager, Reservierung, Koch-FIFO, Risiko, Abbruch, keine Buchhaken
 PASS Ernte: Bedarf an Saatgut, Pflege, voller Lagerspeicher und Verwelken
@@ -13,116 +16,131 @@ PASS Vollständiger Aufbau, 3 Runden, Ausbau aus Erlösen 239620
 PASS Vollständiger Aufbau, 3 Runden, Ausbau aus Erlösen 230912
 PASS Vollständiger Aufbau, 3 Runden, Ausbau aus Erlösen 230913
 {
-  "cases": 14,
+  "cases": 17,
   "summary": [
     {
       "seed": 230911,
       "floors": 2,
       "rooms": 44,
-      "buildTicks": 40,
-      "initialGold": 491,
+      "buildTicks": 63,
+      "initialGold": 611,
       "first3": [
-        114,
-        114,
-        114
+        107,
+        121,
+        86
       ],
-      "totalRounds": 25,
-      "finishTicks": 1008,
-      "finalGold": 211,
-      "tradeSpent": 2152,
-      "sales": 4078,
+      "totalRounds": 24,
+      "finishTicks": 993,
+      "finalGold": 168,
+      "tradeSpent": 2124,
+      "sales": 3867,
       "buildGold": 3515,
-      "harvest": 707,
-      "cooked": 354,
-      "crafted": 360,
+      "roomGold": 560,
+      "roomCount": 34,
+      "housed": 23,
+      "harvest": 671,
+      "cooked": 333,
+      "crafted": 357,
       "bookMarks": 0
     },
     {
       "seed": 239616,
       "floors": 1,
       "rooms": 43,
-      "buildTicks": 40,
-      "initialGold": 491,
+      "buildTicks": 63,
+      "initialGold": 611,
       "first3": [
-        100,
-        100,
-        79
+        107,
+        114,
+        107
       ],
-      "totalRounds": 26,
-      "finishTicks": 1019,
-      "finalGold": 185,
-      "tradeSpent": 2200,
-      "sales": 4100,
+      "totalRounds": 24,
+      "finishTicks": 984,
+      "finalGold": 105,
+      "tradeSpent": 2124,
+      "sales": 3804,
       "buildGold": 3515,
-      "harvest": 708,
-      "cooked": 348,
-      "crafted": 368,
+      "roomGold": 560,
+      "roomCount": 34,
+      "housed": 23,
+      "harvest": 669,
+      "cooked": 324,
+      "crafted": 357,
       "bookMarks": 0
     },
     {
       "seed": 239620,
       "floors": 1,
       "rooms": 43,
-      "buildTicks": 40,
-      "initialGold": 491,
+      "buildTicks": 63,
+      "initialGold": 611,
       "first3": [
-        100,
+        93,
         114,
         114
       ],
-      "totalRounds": 26,
-      "finishTicks": 1017,
-      "finalGold": 171,
-      "tradeSpent": 2200,
-      "sales": 4086,
+      "totalRounds": 24,
+      "finishTicks": 993,
+      "finalGold": 168,
+      "tradeSpent": 2124,
+      "sales": 3867,
       "buildGold": 3515,
-      "harvest": 701,
-      "cooked": 346,
-      "crafted": 368,
+      "roomGold": 560,
+      "roomCount": 34,
+      "housed": 23,
+      "harvest": 675,
+      "cooked": 333,
+      "crafted": 357,
       "bookMarks": 0
     },
     {
       "seed": 230912,
       "floors": 4,
       "rooms": 46,
-      "buildTicks": 40,
-      "initialGold": 491,
+      "buildTicks": 63,
+      "initialGold": 611,
       "first3": [
-        121,
-        86,
-        107
+        128,
+        128,
+        128
       ],
       "totalRounds": 25,
-      "finishTicks": 1001,
-      "finalGold": 162,
-      "tradeSpent": 2152,
-      "sales": 4029,
+      "finishTicks": 1005,
+      "finalGold": 149,
+      "tradeSpent": 2172,
+      "sales": 3896,
       "buildGold": 3515,
-      "harvest": 693,
-      "cooked": 347,
-      "crafted": 360,
+      "roomGold": 560,
+      "roomCount": 34,
+      "housed": 23,
+      "harvest": 681,
+      "cooked": 328,
+      "crafted": 365,
       "bookMarks": 0
     },
     {
       "seed": 230913,
       "floors": 2,
       "rooms": 44,
-      "buildTicks": 40,
-      "initialGold": 491,
+      "buildTicks": 63,
+      "initialGold": 611,
       "first3": [
+        128,
         114,
-        142,
-        93
+        107
       ],
-      "totalRounds": 25,
-      "finishTicks": 1006,
-      "finalGold": 197,
-      "tradeSpent": 2152,
-      "sales": 4064,
+      "totalRounds": 24,
+      "finishTicks": 993,
+      "finalGold": 168,
+      "tradeSpent": 2124,
+      "sales": 3867,
       "buildGold": 3515,
-      "harvest": 725,
-      "cooked": 352,
-      "crafted": 360,
+      "roomGold": 560,
+      "roomCount": 34,
+      "housed": 23,
+      "harvest": 675,
+      "cooked": 333,
+      "crafted": 357,
       "bookMarks": 0
     }
   ]
